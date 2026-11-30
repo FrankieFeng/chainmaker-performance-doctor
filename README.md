@@ -1,6 +1,3 @@
-# ChainMaker Performance Doctor
-
-长安链开源训练营最终交付。项目对 WASM 合约和链日志做性能分析，用规则库生成可追溯的诊断，并输出可离线打开的交互式 HTML。
 
 ## 安装与快速验收
 
