@@ -1,0 +1,47 @@
+{
+  "scenario": "A",
+  "title": "真实 compute.bigNumCal 的 WASM/VM 性能分析与 AI 优化建议",
+  "data_nature": "REAL",
+  "warning": "动态阶段耗时来自只读生命周期 harness，包含每个标记点对整块 linear memory 的 SHA-256 插桩成本；不是无扰动基线。instance_to_call_p50_ratio 只是两个阶段 P50 的比值，不是交易总耗时占比。",
+  "command": "python demos/scenario_a/run.py --samples 30",
+  "inputs": {
+    "wasm": "data/compute-go-cvw.wasm",
+    "method": "bigNumCal",
+    "mode": "runtime",
+    "harness": "chainmaker-vm-wasmer v2.4.0 :: TestInstanceLifecycleMinimal"
+  },
+  "expected": {
+    "dynamic_status": "MEASURED",
+    "correctness_ok": true,
+    "triggered_rules": ["EX-003"],
+    "evaluated_not_triggered": ["EX-001", "EX-002", "EX-004"],
+    "fact_classification": "CONFIRMED_FACT",
+    "report_sections": 8,
+    "evidence_classes": ["MEASURED_INSTRUMENTED", "STATIC"],
+    "scope_statements": [
+      "不是交易端到端耗时的占比",
+      "不能据此确定无扰动"
+    ]
+  },
+  "observed": {
+    "date": "2026-11-27",
+    "wasm_sha256": "e8b1fe3648b9f731f90352aff1796195f9f1efd1c4043bafec966fac53952507",
+    "requested_samples": 30,
+    "calls_observed": 60,
+    "instances_observed": 102,
+    "warmup_dropped_per_stage": 18,
+    "stage_p50_ms": {
+      "new_instance_instantiate": 2.675,
+      "wasi_start": 3.756,
+      "new_instance_total": 8.342,
+      "call_method": 14.743,
+      "guest_business_call": 4.882,
+      "close_total": 9.502
+    },
+    "vm_instance_to_call_p50_ratio": 0.5658,
+    "vm_guest_business_share": 0.3311,
+    "instrumentation_reference_ms": 2.1,
+    "triggered_rules": ["EX-003"],
+    "note": "运行值会随机器负载小幅浮动；判定条件为比例阈值（ratio>=0.5）。该 ratio 仅表示实例创建阶段 P50 与调用阶段 P50 同量级，不能读作交易总耗时占比。"
+  }
+}

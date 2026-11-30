@@ -1,0 +1,334 @@
+{
+  "tool": "wasm-stats",
+  "version": "1.0.34",
+  "note": "Static occurrence counts in the module binary, NOT dynamic execution counts.",
+  "total_opcodes_reported": 1398305,
+  "total_opcodes_parsed": 1398305,
+  "distinct_opcodes": 113,
+  "by_category": {
+    "variable": 430693,
+    "numeric": 509222,
+    "control": 272542,
+    "memory": 159919,
+    "call": 25360,
+    "other": 569
+  },
+  "by_category_pct": {
+    "variable": 30.801,
+    "numeric": 36.417,
+    "control": 19.491,
+    "memory": 11.437,
+    "call": 1.814,
+    "other": 0.041
+  },
+  "top_opcodes": [
+    {
+      "opcode": "local.get",
+      "count": 236487,
+      "category": "variable",
+      "pct": 16.912
+    },
+    {
+      "opcode": "i32.const",
+      "count": 131218,
+      "category": "numeric",
+      "pct": 9.384
+    },
+    {
+      "opcode": "end",
+      "count": 131008,
+      "category": "control",
+      "pct": 9.369
+    },
+    {
+      "opcode": "i64.const",
+      "count": 113052,
+      "category": "numeric",
+      "pct": 8.085
+    },
+    {
+      "opcode": "local.set",
+      "count": 91144,
+      "category": "variable",
+      "pct": 6.518
+    },
+    {
+      "opcode": "i64.store",
+      "count": 79280,
+      "category": "memory",
+      "pct": 5.67
+    },
+    {
+      "opcode": "i32.wrap_i64",
+      "count": 75859,
+      "category": "numeric",
+      "pct": 5.425
+    },
+    {
+      "opcode": "i64.load",
+      "count": 63010,
+      "category": "memory",
+      "pct": 4.506
+    },
+    {
+      "opcode": "block",
+      "count": 55201,
+      "category": "control",
+      "pct": 3.948
+    },
+    {
+      "opcode": "i64.add",
+      "count": 55072,
+      "category": "numeric",
+      "pct": 3.938
+    },
+    {
+      "opcode": "i64.extend_i32_u",
+      "count": 50619,
+      "category": "numeric",
+      "pct": 3.62
+    },
+    {
+      "opcode": "local.tee",
+      "count": 41241,
+      "category": "variable",
+      "pct": 2.949
+    },
+    {
+      "opcode": "global.set",
+      "count": 33301,
+      "category": "variable",
+      "pct": 2.382
+    },
+    {
+      "opcode": "global.get",
+      "count": 28520,
+      "category": "variable",
+      "pct": 2.04
+    },
+    {
+      "opcode": "i32.sub",
+      "count": 23450,
+      "category": "numeric",
+      "pct": 1.677
+    },
+    {
+      "opcode": "if",
+      "count": 22629,
+      "category": "control",
+      "pct": 1.618
+    },
+    {
+      "opcode": "call",
+      "count": 22203,
+      "category": "call",
+      "pct": 1.588
+    },
+    {
+      "opcode": "br",
+      "count": 21923,
+      "category": "control",
+      "pct": 1.568
+    },
+    {
+      "opcode": "br_if",
+      "count": 21294,
+      "category": "control",
+      "pct": 1.523
+    },
+    {
+      "opcode": "i64.eqz",
+      "count": 13533,
+      "category": "numeric",
+      "pct": 0.968
+    },
+    {
+      "opcode": "i32.eqz",
+      "count": 11875,
+      "category": "numeric",
+      "pct": 0.849
+    },
+    {
+      "opcode": "i32.add",
+      "count": 9862,
+      "category": "numeric",
+      "pct": 0.705
+    },
+    {
+      "opcode": "nop",
+      "count": 8305,
+      "category": "control",
+      "pct": 0.594
+    },
+    {
+      "opcode": "return",
+      "count": 5129,
+      "category": "control",
+      "pct": 0.367
+    },
+    {
+      "opcode": "i64.load8_u",
+      "count": 4682,
+      "category": "memory",
+      "pct": 0.335
+    }
+  ],
+  "by_opcode": {
+    "local.get": 236487,
+    "i32.const": 131218,
+    "end": 131008,
+    "i64.const": 113052,
+    "local.set": 91144,
+    "i64.store": 79280,
+    "i32.wrap_i64": 75859,
+    "i64.load": 63010,
+    "block": 55201,
+    "i64.add": 55072,
+    "i64.extend_i32_u": 50619,
+    "local.tee": 41241,
+    "global.set": 33301,
+    "global.get": 28520,
+    "i32.sub": 23450,
+    "if": 22629,
+    "call": 22203,
+    "br": 21923,
+    "br_if": 21294,
+    "i64.eqz": 13533,
+    "i32.eqz": 11875,
+    "i32.add": 9862,
+    "nop": 8305,
+    "return": 5129,
+    "i64.load8_u": 4682,
+    "i64.and": 3824,
+    "i64.store8": 3715,
+    "i64.eq": 3295,
+    "i64.load32_u": 2642,
+    "unreachable": 2636,
+    "ref.func": 2615,
+    "i64.lt_u": 2524,
+    "br_table": 2521,
+    "i64.sub": 2200,
+    "i32.load": 2085,
+    "i32.le_u": 2040,
+    "loop": 1893,
+    "i64.shl": 1890,
+    "i64.store32": 1810,
+    "i64.lt_s": 1548,
+    "i64.le_u": 1399,
+    "i64.load32_s": 1240,
+    "i64.shr_u": 964,
+    "i64.shr_s": 897,
+    "i64.or": 770,
+    "i64.mul": 629,
+    "i64.ne": 621,
+    "select": 565,
+    "i32.shr_u": 549,
+    "call_indirect": 542,
+    "i64.le_s": 500,
+    "i64.xor": 320,
+    "i64.load16_u": 316,
+    "memory.copy": 254,
+    "f64.load": 200,
+    "f64.store": 189,
+    "memory.fill": 171,
+    "i64.store16": 133,
+    "f64.const": 112,
+    "i64.div_u": 110,
+    "f32.load": 76,
+    "i64.ctz": 61,
+    "f32.store": 59,
+    "f64.convert_i64_s": 55,
+    "f64.div": 38,
+    "i64.clz": 37,
+    "f64.mul": 37,
+    "i32.rotl": 32,
+    "f64.lt": 31,
+    "i64.load8_s": 25,
+    "f64.promote_f32": 23,
+    "f64.eq": 21,
+    "f64.ne": 19,
+    "f32.const": 17,
+    "f64.add": 17,
+    "i64.load16_s": 15,
+    "i64.rem_u": 12,
+    "f64.convert_i64_u": 11,
+    "f64.sub": 10,
+    "i32.and": 8,
+    "f32.eq": 7,
+    "i64.popcnt": 7,
+    "i32.load8_u": 5,
+    "i32.eq": 5,
+    "f32.demote_f64": 5,
+    "drop": 4,
+    "i32.load16_u": 4,
+    "i32.store": 4,
+    "i32.ne": 4,
+    "i64.rem_s": 4,
+    "else": 3,
+    "f32.lt": 3,
+    "f64.le": 3,
+    "i32.load8_s": 2,
+    "i32.gt_u": 2,
+    "f64.gt": 2,
+    "i32.xor": 2,
+    "i64.div_s": 2,
+    "f32.mul": 2,
+    "f64.neg": 2,
+    "memory.size": 1,
+    "memory.grow": 1,
+    "f32.ne": 1,
+    "f32.le": 1,
+    "i32.mul": 1,
+    "i64.rotl": 1,
+    "f32.neg": 1,
+    "f32.div": 1,
+    "f64.abs": 1,
+    "i64.extend_i32_s": 1,
+    "i64.trunc_f64_s": 1,
+    "i64.trunc_f64_u": 1,
+    "f32.convert_i64_u": 1
+  },
+  "code_section_opcodes": 1300965,
+  "non_code_init_expression_opcodes": 97340,
+  "reconciliation": {
+    "method": "Per-opcode cross-tool check (wasm-stats vs wasm-objdump -d vs wasm-objdump -x structure). Independent of any difference-back-solve.",
+    "checks": {
+      "wasm_stats_sum_equals_reported": true,
+      "disassembly_total_equals_streamed": true,
+      "per_opcode_code_plus_init_equals_wasm_stats": true
+    },
+    "reconciliation_ok": true,
+    "totals": {
+      "wasm_stats_reported": 1398305,
+      "wasm_stats_plain_sum": 1398305,
+      "code_from_disassembly": 1300965,
+      "init_exprs_structural": 97340,
+      "code_plus_init": 1398305
+    },
+    "init_expr_types": {
+      "i32": 46049,
+      "i64": 6
+    },
+    "elem_ref_funcs": 2615,
+    "mismatch_count": 0,
+    "mismatches": []
+  },
+  "reconciliation_ok": true,
+  "_meta": {
+    "generated_at": "2026-11-27T16:36:26",
+    "input_wasm": "<POC_ROOT>/data/bigInput-go-cvw.wasm",
+    "input_sha256": "61a6142dbac50b3b10afdb4d16fb40217b9acbb4d02567aa5fc441eafad8ed65",
+    "input_size_bytes": 4214152,
+    "tool_versions": {
+      "wasm-validate": "1.0.34",
+      "wasm-stats": "1.0.34",
+      "wasm-objdump": "1.0.34",
+      "twiggy": "twiggy-opt 0.8.0"
+    },
+    "platform": {
+      "system": "Linux",
+      "python": "3.12.3"
+    },
+    "note": "Static analysis only. Opcode counts are static occurrences, not dynamic execution counts."
+  }
+}

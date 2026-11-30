@@ -1,0 +1,27 @@
+# SIMULATED node configuration for the performance-doctor demo.
+# This mirrors the shape of a ChainMaker v2.4.x chainmaker.yml (only the keys
+# the doctor reads). It is NOT a real deployment file.
+chain_id: chain1
+auth_type: public
+crypto:
+  hash: SHA256
+consensus:
+  - consensus_type: TBFT
+    ext_config:
+      - key: TBFT_EPOCH_VALIDATOR_NUM
+        value: 4
+      - key: TBFT_EPOCH_PROPOSER_NUM
+        value: 1
+txpool:
+  pool_size: 20000
+  batch_max_size: 1000
+  max_tx_count: 10000
+  tx_filter: true
+storage:
+  provider: leveldb
+  store_path: /data/chain1
+  db_prefix: chain1
+vm:
+  - vm_type: WASMER
+    wasm:
+      log_level: WARN

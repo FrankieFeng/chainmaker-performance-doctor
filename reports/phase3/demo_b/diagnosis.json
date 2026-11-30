@@ -1,0 +1,3451 @@
+{
+  "schema": "cm-doctor/diagnosis-v1",
+  "generated_at": "2026-11-27T16:58:31",
+  "label": "simulated-multinode",
+  "simulated": true,
+  "rules_file": "<POC_ROOT>\\skills\\chainmaker-performance-doctor\\rules\\bottlenecks.yaml",
+  "category_names": {
+    "txpool_congestion": "交易池拥塞",
+    "execution_bottleneck": "交易执行瓶颈",
+    "consensus_delay": "共识延迟",
+    "network_communication": "网络通信问题",
+    "state_database": "状态数据库性能问题"
+  },
+  "inputs": {
+    "analysis": null,
+    "profile": null,
+    "logs": [
+      "<POC_ROOT>\\demos\\scenario_b\\logs"
+    ],
+    "config": "<POC_ROOT>\\demos\\scenario_b\\config\\chainmaker.yml",
+    "chain_config": null
+  },
+  "analysis": null,
+  "log_summary": {
+    "files": [
+      "<POC_ROOT>\\demos\\scenario_b\\logs\\system.log.1",
+      "<POC_ROOT>\\demos\\scenario_b\\logs\\system.log.2",
+      "<POC_ROOT>\\demos\\scenario_b\\logs\\system.log.3",
+      "<POC_ROOT>\\demos\\scenario_b\\logs\\system.log.4"
+    ],
+    "nodes": [
+      "node1",
+      "node2",
+      "node3",
+      "node4"
+    ],
+    "heights": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112
+    ],
+    "proposer_rounds": [
+      0,
+      1
+    ],
+    "parse_errors": 0,
+    "block_hashes": {
+      "101": {
+        "node1": "0",
+        "node3": "0",
+        "node4": "0"
+      },
+      "102": {
+        "node1": "0",
+        "node2": "0",
+        "node4": "0"
+      },
+      "103": {
+        "node1": "0",
+        "node2": "0",
+        "node3": "0"
+      },
+      "104": {
+        "node2": "0",
+        "node3": "0",
+        "node4": "0"
+      },
+      "105": {
+        "node1": "0",
+        "node3": "0",
+        "node4": "0"
+      },
+      "106": {
+        "node1": "0",
+        "node2": "0",
+        "node4": "0"
+      },
+      "107": {
+        "node1": "0",
+        "node2": "0",
+        "node3": "0"
+      },
+      "108": {
+        "node2": "0",
+        "node3": "0",
+        "node4": "0"
+      },
+      "109": {
+        "node1": "0",
+        "node3": "0",
+        "node4": "0"
+      },
+      "110": {
+        "node1": "0",
+        "node2": "0",
+        "node4": "0"
+      },
+      "111": {
+        "node1": "0",
+        "node2": "0",
+        "node3": "0"
+      },
+      "112": {
+        "node2": "0",
+        "node3": "0",
+        "node4": "0"
+      }
+    },
+    "hash_mismatch_heights": [],
+    "rounds_by_height": {},
+    "proposers": {
+      "101": "node2",
+      "102": "node3",
+      "103": "node4",
+      "104": "node1",
+      "105": "node2",
+      "106": "node3",
+      "107": "node4",
+      "108": "node1",
+      "109": "node2",
+      "110": "node3",
+      "111": "node4",
+      "112": "node1"
+    },
+    "time_window": {
+      "node1": [
+        "2026-11-20 10:00:00.005",
+        "2026-11-20 10:01:16.140"
+      ],
+      "node2": [
+        "2026-11-20 10:00:00.005",
+        "2026-11-20 10:01:16.790"
+      ],
+      "node3": [
+        "2026-11-20 10:00:00.005",
+        "2026-11-20 10:01:16.180"
+      ],
+      "node4": [
+        "2026-11-20 10:00:00.005",
+        "2026-11-20 10:01:16.210"
+      ]
+    },
+    "height_nodes": {
+      "101": [
+        "node1",
+        "node2",
+        "node3",
+        "node4"
+      ],
+      "102": [
+        "node1",
+        "node2",
+        "node3",
+        "node4"
+      ],
+      "103": [
+        "node1",
+        "node2",
+        "node3",
+        "node4"
+      ],
+      "104": [
+        "node1",
+        "node2",
+        "node3",
+        "node4"
+      ],
+      "105": [
+        "node1",
+        "node2",
+        "node3",
+        "node4"
+      ],
+      "106": [
+        "node1",
+        "node2",
+        "node3",
+        "node4"
+      ],
+      "107": [
+        "node1",
+        "node2",
+        "node3",
+        "node4"
+      ],
+      "108": [
+        "node1",
+        "node2",
+        "node3",
+        "node4"
+      ],
+      "109": [
+        "node1",
+        "node2",
+        "node3",
+        "node4"
+      ],
+      "110": [
+        "node1",
+        "node2",
+        "node3",
+        "node4"
+      ],
+      "111": [
+        "node1",
+        "node2",
+        "node3",
+        "node4"
+      ],
+      "112": [
+        "node1",
+        "node2",
+        "node3",
+        "node4"
+      ]
+    },
+    "put_block": {},
+    "log_gaps": {
+      "node1": {
+        "max_gap_ms": 11205.0,
+        "from": "2026-11-20 10:00:17.900",
+        "to": "2026-11-20 10:00:29.105"
+      },
+      "node2": {
+        "max_gap_ms": 10555.0,
+        "from": "2026-11-20 10:00:18.550",
+        "to": "2026-11-20 10:00:29.105"
+      },
+      "node3": {
+        "max_gap_ms": 11165.0,
+        "from": "2026-11-20 10:00:17.940",
+        "to": "2026-11-20 10:00:29.105"
+      },
+      "node4": {
+        "max_gap_ms": 11135.0,
+        "from": "2026-11-20 10:00:17.970",
+        "to": "2026-11-20 10:00:29.105"
+      }
+    },
+    "all_node_silence": {
+      "ms": 10555.0,
+      "from": "2026-11-20 10:00:18.550",
+      "from_node": "node2",
+      "to": "2026-11-20 10:00:29.105",
+      "to_node": "node1"
+    }
+  },
+  "per_node": {
+    "node1": {
+      "metrics": {
+        "consensus.proposal": {
+          "n": 12,
+          "p50": 1470.0,
+          "p95": 1650.0,
+          "max": 1690.0,
+          "unit": "ms"
+        },
+        "consensus.prevote": {
+          "n": 12,
+          "p50": 125.0,
+          "p95": 150.0,
+          "max": 150.0,
+          "unit": "ms"
+        },
+        "consensus.precommit": {
+          "n": 12,
+          "p50": 90.0,
+          "p95": 110.0,
+          "max": 110.0,
+          "unit": "ms"
+        },
+        "core.proposer_vm": {
+          "n": 3,
+          "p50": 534.0,
+          "p95": 582.0,
+          "max": 582.0,
+          "unit": "ms"
+        },
+        "core.proposer_total": {
+          "n": 3,
+          "p50": 854.0,
+          "p95": 902.0,
+          "max": 902.0,
+          "unit": "ms"
+        },
+        "core.verify_vm": {
+          "n": 9,
+          "p50": 255.0,
+          "p95": 285.0,
+          "max": 285.0,
+          "unit": "ms"
+        },
+        "core.verify_total": {
+          "n": 9,
+          "p50": 300.0,
+          "p95": 330.0,
+          "max": 330.0,
+          "unit": "ms"
+        },
+        "storage.put_block_total": {
+          "n": 12,
+          "p50": 273.5,
+          "p95": 296.0,
+          "max": 301.0,
+          "unit": "ms"
+        },
+        "core.commit_db": {
+          "n": 12,
+          "p50": 162.0,
+          "p95": 180.0,
+          "max": 184.0,
+          "unit": "ms"
+        },
+        "core.commit_total": {
+          "n": 12,
+          "p50": 352.0,
+          "p95": 370.0,
+          "max": 374.0,
+          "unit": "ms"
+        },
+        "core.commit_interval": {
+          "n": 12,
+          "p50": 7200.0,
+          "p95": 11500.0,
+          "max": 11500.0,
+          "unit": "ms"
+        },
+        "txpool.total": {
+          "n": 3,
+          "p50": 284.0,
+          "p95": 304.0,
+          "max": 304.0,
+          "unit": "ms"
+        }
+      },
+      "commit_times": {
+        "101": 1795140000300.0,
+        "102": 1795140003520.0,
+        "103": 1795140014540.0,
+        "104": 1795140017900.0,
+        "105": 1795140029420.0,
+        "106": 1795140032640.0,
+        "107": 1795140043600.0,
+        "108": 1795140047020.0,
+        "109": 1795140058540.0,
+        "110": 1795140061700.0,
+        "111": 1795140072720.0,
+        "112": 1795140076140.0
+      },
+      "block_hashes": {
+        "101": "0",
+        "102": "0",
+        "103": "0",
+        "105": "0",
+        "106": "0",
+        "107": "0",
+        "109": "0",
+        "110": "0",
+        "111": "0"
+      },
+      "rounds": {}
+    },
+    "node2": {
+      "metrics": {
+        "consensus.proposal": {
+          "n": 12,
+          "p50": 1470.0,
+          "p95": 1650.0,
+          "max": 1690.0,
+          "unit": "ms"
+        },
+        "consensus.prevote": {
+          "n": 12,
+          "p50": 125.0,
+          "p95": 150.0,
+          "max": 150.0,
+          "unit": "ms"
+        },
+        "consensus.precommit": {
+          "n": 12,
+          "p50": 90.0,
+          "p95": 110.0,
+          "max": 110.0,
+          "unit": "ms"
+        },
+        "core.proposer_vm": {
+          "n": 3,
+          "p50": 498.0,
+          "p95": 546.0,
+          "max": 546.0,
+          "unit": "ms"
+        },
+        "core.proposer_total": {
+          "n": 3,
+          "p50": 818.0,
+          "p95": 866.0,
+          "max": 866.0,
+          "unit": "ms"
+        },
+        "core.verify_vm": {
+          "n": 9,
+          "p50": 261.0,
+          "p95": 291.0,
+          "max": 291.0,
+          "unit": "ms"
+        },
+        "core.verify_total": {
+          "n": 9,
+          "p50": 306.0,
+          "p95": 336.0,
+          "max": 336.0,
+          "unit": "ms"
+        },
+        "storage.put_block_total": {
+          "n": 12,
+          "p50": 273.5,
+          "p95": 296.0,
+          "max": 301.0,
+          "unit": "ms"
+        },
+        "core.commit_db": {
+          "n": 12,
+          "p50": 162.0,
+          "p95": 180.0,
+          "max": 184.0,
+          "unit": "ms"
+        },
+        "core.commit_total": {
+          "n": 12,
+          "p50": 352.0,
+          "p95": 370.0,
+          "max": 374.0,
+          "unit": "ms"
+        },
+        "core.commit_interval": {
+          "n": 12,
+          "p50": 7200.0,
+          "p95": 11500.0,
+          "max": 11500.0,
+          "unit": "ms"
+        },
+        "txpool.total": {
+          "n": 3,
+          "p50": 254.0,
+          "p95": 294.0,
+          "max": 294.0,
+          "unit": "ms"
+        }
+      },
+      "commit_times": {
+        "101": 1795140000950.0,
+        "102": 1795140004170.0,
+        "103": 1795140015190.0,
+        "104": 1795140018550.0,
+        "105": 1795140030070.0,
+        "106": 1795140033290.0,
+        "107": 1795140044250.0,
+        "108": 1795140047670.0,
+        "109": 1795140059190.0,
+        "110": 1795140062350.0,
+        "111": 1795140073370.0,
+        "112": 1795140076790.0
+      },
+      "block_hashes": {
+        "102": "0",
+        "103": "0",
+        "104": "0",
+        "106": "0",
+        "107": "0",
+        "108": "0",
+        "110": "0",
+        "111": "0",
+        "112": "0"
+      },
+      "rounds": {}
+    },
+    "node3": {
+      "metrics": {
+        "consensus.proposal": {
+          "n": 12,
+          "p50": 1470.0,
+          "p95": 1650.0,
+          "max": 1690.0,
+          "unit": "ms"
+        },
+        "consensus.prevote": {
+          "n": 12,
+          "p50": 125.0,
+          "p95": 150.0,
+          "max": 150.0,
+          "unit": "ms"
+        },
+        "consensus.precommit": {
+          "n": 12,
+          "p50": 90.0,
+          "p95": 110.0,
+          "max": 110.0,
+          "unit": "ms"
+        },
+        "core.proposer_vm": {
+          "n": 3,
+          "p50": 510.0,
+          "p95": 558.0,
+          "max": 558.0,
+          "unit": "ms"
+        },
+        "core.proposer_total": {
+          "n": 3,
+          "p50": 830.0,
+          "p95": 878.0,
+          "max": 878.0,
+          "unit": "ms"
+        },
+        "core.verify_vm": {
+          "n": 9,
+          "p50": 261.0,
+          "p95": 291.0,
+          "max": 291.0,
+          "unit": "ms"
+        },
+        "core.verify_total": {
+          "n": 9,
+          "p50": 306.0,
+          "p95": 336.0,
+          "max": 336.0,
+          "unit": "ms"
+        },
+        "storage.put_block_total": {
+          "n": 12,
+          "p50": 273.5,
+          "p95": 296.0,
+          "max": 301.0,
+          "unit": "ms"
+        },
+        "core.commit_db": {
+          "n": 12,
+          "p50": 162.0,
+          "p95": 180.0,
+          "max": 184.0,
+          "unit": "ms"
+        },
+        "core.commit_total": {
+          "n": 12,
+          "p50": 352.0,
+          "p95": 370.0,
+          "max": 374.0,
+          "unit": "ms"
+        },
+        "core.commit_interval": {
+          "n": 12,
+          "p50": 7200.0,
+          "p95": 11500.0,
+          "max": 11500.0,
+          "unit": "ms"
+        },
+        "txpool.total": {
+          "n": 3,
+          "p50": 264.0,
+          "p95": 284.0,
+          "max": 284.0,
+          "unit": "ms"
+        }
+      },
+      "commit_times": {
+        "101": 1795140000340.0,
+        "102": 1795140003560.0,
+        "103": 1795140014580.0,
+        "104": 1795140017940.0,
+        "105": 1795140029460.0,
+        "106": 1795140032680.0,
+        "107": 1795140043640.0,
+        "108": 1795140047060.0,
+        "109": 1795140058580.0,
+        "110": 1795140061740.0,
+        "111": 1795140072760.0,
+        "112": 1795140076180.0
+      },
+      "block_hashes": {
+        "101": "0",
+        "103": "0",
+        "104": "0",
+        "105": "0",
+        "107": "0",
+        "108": "0",
+        "109": "0",
+        "111": "0",
+        "112": "0"
+      },
+      "rounds": {}
+    },
+    "node4": {
+      "metrics": {
+        "consensus.proposal": {
+          "n": 12,
+          "p50": 1470.0,
+          "p95": 1650.0,
+          "max": 1690.0,
+          "unit": "ms"
+        },
+        "consensus.prevote": {
+          "n": 12,
+          "p50": 125.0,
+          "p95": 150.0,
+          "max": 150.0,
+          "unit": "ms"
+        },
+        "consensus.precommit": {
+          "n": 12,
+          "p50": 90.0,
+          "p95": 110.0,
+          "max": 110.0,
+          "unit": "ms"
+        },
+        "core.proposer_vm": {
+          "n": 3,
+          "p50": 522.0,
+          "p95": 570.0,
+          "max": 570.0,
+          "unit": "ms"
+        },
+        "core.proposer_total": {
+          "n": 3,
+          "p50": 842.0,
+          "p95": 890.0,
+          "max": 890.0,
+          "unit": "ms"
+        },
+        "core.verify_vm": {
+          "n": 9,
+          "p50": 255.0,
+          "p95": 291.0,
+          "max": 291.0,
+          "unit": "ms"
+        },
+        "core.verify_total": {
+          "n": 9,
+          "p50": 300.0,
+          "p95": 336.0,
+          "max": 336.0,
+          "unit": "ms"
+        },
+        "storage.put_block_total": {
+          "n": 12,
+          "p50": 273.5,
+          "p95": 296.0,
+          "max": 301.0,
+          "unit": "ms"
+        },
+        "core.commit_db": {
+          "n": 12,
+          "p50": 162.0,
+          "p95": 180.0,
+          "max": 184.0,
+          "unit": "ms"
+        },
+        "core.commit_total": {
+          "n": 12,
+          "p50": 352.0,
+          "p95": 370.0,
+          "max": 374.0,
+          "unit": "ms"
+        },
+        "core.commit_interval": {
+          "n": 12,
+          "p50": 7200.0,
+          "p95": 11500.0,
+          "max": 11500.0,
+          "unit": "ms"
+        },
+        "txpool.total": {
+          "n": 3,
+          "p50": 274.0,
+          "p95": 294.0,
+          "max": 294.0,
+          "unit": "ms"
+        }
+      },
+      "commit_times": {
+        "101": 1795140000370.0,
+        "102": 1795140003590.0,
+        "103": 1795140014610.0,
+        "104": 1795140017970.0,
+        "105": 1795140029490.0,
+        "106": 1795140032710.0,
+        "107": 1795140043670.0,
+        "108": 1795140047090.0,
+        "109": 1795140058610.0,
+        "110": 1795140061770.0,
+        "111": 1795140072790.0,
+        "112": 1795140076210.0
+      },
+      "block_hashes": {
+        "101": "0",
+        "102": "0",
+        "104": "0",
+        "105": "0",
+        "106": "0",
+        "108": "0",
+        "109": "0",
+        "110": "0",
+        "112": "0"
+      },
+      "rounds": {}
+    }
+  },
+  "summary": {
+    "nonzero_rounds": 1,
+    "rules_total": 25,
+    "triggered": 11,
+    "missing_evidence_rules": 9,
+    "errors": 0,
+    "by_category": {
+      "txpool_congestion": {
+        "triggered": 2,
+        "missing_evidence": 1
+      },
+      "execution_bottleneck": {
+        "triggered": 1,
+        "missing_evidence": 6
+      },
+      "consensus_delay": {
+        "triggered": 3,
+        "missing_evidence": 2
+      },
+      "network_communication": {
+        "triggered": 2,
+        "missing_evidence": 0
+      },
+      "state_database": {
+        "triggered": 3,
+        "missing_evidence": 0
+      }
+    }
+  },
+  "metrics": {
+    "config.txpool_batch_max_size": {
+      "value": 1000.0,
+      "unit": "",
+      "class": "CONFIG",
+      "source": "demos/scenario_b/config/chainmaker.yml",
+      "evidence": "配置值（部署意图），不是测量值",
+      "derivation": null
+    },
+    "consensus.proposal_p50_ms": {
+      "value": 1470.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:4",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:4",
+      "derivation": null
+    },
+    "consensus.proposal_p95_ms": {
+      "value": 1690.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:4",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "consensus.proposal_max_ms": {
+      "value": 1690.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:4",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "consensus.prevote_p50_ms": {
+      "value": 125.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:4",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:4",
+      "derivation": null
+    },
+    "consensus.prevote_p95_ms": {
+      "value": 150.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:4",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "consensus.prevote_max_ms": {
+      "value": 150.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:4",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "consensus.precommit_p50_ms": {
+      "value": 90.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:4",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:4",
+      "derivation": null
+    },
+    "consensus.precommit_p95_ms": {
+      "value": 110.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:4",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "consensus.precommit_max_ms": {
+      "value": 110.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:4",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "consensus.wal_marshal_data_p50_ms": {
+      "value": 6.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:5",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:5",
+      "derivation": null
+    },
+    "consensus.wal_marshal_data_p95_ms": {
+      "value": 6.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:5",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "consensus.wal_marshal_data_max_ms": {
+      "value": 6.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:5",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "consensus.wal_marshal_entry_p50_ms": {
+      "value": 4.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:5",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:5",
+      "derivation": null
+    },
+    "consensus.wal_marshal_entry_p95_ms": {
+      "value": 4.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:5",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "consensus.wal_marshal_entry_max_ms": {
+      "value": 4.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:5",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "consensus.wal_save_p50_ms": {
+      "value": 138.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:5",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:5",
+      "derivation": null
+    },
+    "consensus.wal_save_p95_ms": {
+      "value": 156.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:5",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "consensus.wal_save_max_ms": {
+      "value": 156.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:5",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "consensus.wal_total_p50_ms": {
+      "value": 148.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:5",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:5",
+      "derivation": null
+    },
+    "consensus.wal_total_p95_ms": {
+      "value": 166.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:5",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "consensus.wal_total_max_ms": {
+      "value": 166.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:5",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "core.verify_vm_p50_ms": {
+      "value": 258.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36; first=demos/scenario_b/logs/system.log.1:6",
+      "derivation": null
+    },
+    "core.verify_vm_p95_ms": {
+      "value": 291.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36",
+      "derivation": null
+    },
+    "core.verify_vm_max_ms": {
+      "value": 291.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36",
+      "derivation": null
+    },
+    "core.verify_txverify_p50_ms": {
+      "value": 18.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36; first=demos/scenario_b/logs/system.log.1:6",
+      "derivation": null
+    },
+    "core.verify_txverify_p95_ms": {
+      "value": 18.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36",
+      "derivation": null
+    },
+    "core.verify_txverify_max_ms": {
+      "value": 18.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36",
+      "derivation": null
+    },
+    "core.verify_blocksig_p50_ms": {
+      "value": 12.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36; first=demos/scenario_b/logs/system.log.1:6",
+      "derivation": null
+    },
+    "core.verify_blocksig_p95_ms": {
+      "value": 12.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36",
+      "derivation": null
+    },
+    "core.verify_blocksig_max_ms": {
+      "value": 12.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36",
+      "derivation": null
+    },
+    "core.verify_txroot_p50_ms": {
+      "value": 5.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36; first=demos/scenario_b/logs/system.log.1:6",
+      "derivation": null
+    },
+    "core.verify_txroot_p95_ms": {
+      "value": 5.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36",
+      "derivation": null
+    },
+    "core.verify_txroot_max_ms": {
+      "value": 5.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36",
+      "derivation": null
+    },
+    "core.verify_pool_p50_ms": {
+      "value": 4.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36; first=demos/scenario_b/logs/system.log.1:6",
+      "derivation": null
+    },
+    "core.verify_pool_p95_ms": {
+      "value": 4.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36",
+      "derivation": null
+    },
+    "core.verify_pool_max_ms": {
+      "value": 4.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36",
+      "derivation": null
+    },
+    "core.verify_total_p50_ms": {
+      "value": 303.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36; first=demos/scenario_b/logs/system.log.1:6",
+      "derivation": null
+    },
+    "core.verify_total_p95_ms": {
+      "value": 336.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36",
+      "derivation": null
+    },
+    "core.verify_total_max_ms": {
+      "value": 336.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:6",
+      "evidence": "n=36",
+      "derivation": null
+    },
+    "storage.put_block_marshal_p50_ms": {
+      "value": 12.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:7",
+      "derivation": null
+    },
+    "storage.put_block_marshal_p95_ms": {
+      "value": 12.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "storage.put_block_marshal_max_ms": {
+      "value": 12.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "storage.put_block_write_file_p50_ms": {
+      "value": 6.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:7",
+      "derivation": null
+    },
+    "storage.put_block_write_file_p95_ms": {
+      "value": 6.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "storage.put_block_write_file_max_ms": {
+      "value": 6.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "storage.put_block_write_cache_p50_ms": {
+      "value": 18.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:7",
+      "derivation": null
+    },
+    "storage.put_block_write_cache_p95_ms": {
+      "value": 18.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "storage.put_block_write_cache_max_ms": {
+      "value": 18.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "storage.put_block_total_p50_ms": {
+      "value": 273.5,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:7",
+      "derivation": null
+    },
+    "storage.put_block_total_p95_ms": {
+      "value": 301.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "storage.put_block_total_max_ms": {
+      "value": 301.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "storage.put_block_writekvdb_p50_ms": {
+      "value": 217.5,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:7",
+      "derivation": null
+    },
+    "storage.put_block_writekvdb_p95_ms": {
+      "value": 245.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "storage.put_block_writekvdb_max_ms": {
+      "value": 245.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "storage.put_block_mode_common_p50_ms": {
+      "value": 1.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=24; first=demos/scenario_b/logs/system.log.1:7",
+      "derivation": null
+    },
+    "storage.put_block_mode_common_p95_ms": {
+      "value": 1,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=24",
+      "derivation": null
+    },
+    "storage.put_block_mode_common_max_ms": {
+      "value": 1,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:7",
+      "evidence": "n=24",
+      "derivation": null
+    },
+    "core.commit_db_p50_ms": {
+      "value": 162.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:8",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:8",
+      "derivation": null
+    },
+    "core.commit_db_p95_ms": {
+      "value": 184.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:8",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "core.commit_db_max_ms": {
+      "value": 184.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:8",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "core.commit_total_p50_ms": {
+      "value": 352.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:8",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:8",
+      "derivation": null
+    },
+    "core.commit_total_p95_ms": {
+      "value": 374.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:8",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "core.commit_total_max_ms": {
+      "value": 374.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:8",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "core.commit_interval_p50_ms": {
+      "value": 7200.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:8",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:8",
+      "derivation": null
+    },
+    "core.commit_interval_p95_ms": {
+      "value": 11500.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:8",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "core.commit_interval_max_ms": {
+      "value": 11500.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:8",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "core.commit_check_p50_ms": {
+      "value": 2.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:8",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:8",
+      "derivation": null
+    },
+    "core.commit_check_p95_ms": {
+      "value": 2.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:8",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "core.commit_check_max_ms": {
+      "value": 2.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:8",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "core.commit_pubcon_event_p50_ms": {
+      "value": 2.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:8",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:8",
+      "derivation": null
+    },
+    "core.commit_pubcon_event_p95_ms": {
+      "value": 2.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:8",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "core.commit_pubcon_event_max_ms": {
+      "value": 2.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:8",
+      "evidence": "n=48",
+      "derivation": null
+    },
+    "storage.put_block_mode_quick_p50_ms": {
+      "value": 1.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:14",
+      "evidence": "n=24; first=demos/scenario_b/logs/system.log.1:14",
+      "derivation": null
+    },
+    "storage.put_block_mode_quick_p95_ms": {
+      "value": 1,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:14",
+      "evidence": "n=24",
+      "derivation": null
+    },
+    "storage.put_block_mode_quick_max_ms": {
+      "value": 1,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:14",
+      "evidence": "n=24",
+      "derivation": null
+    },
+    "txpool.fetch_p50_ms": {
+      "value": 213.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:24",
+      "evidence": "n=12; first=demos/scenario_b/logs/system.log.1:24",
+      "derivation": null
+    },
+    "txpool.fetch_p95_ms": {
+      "value": 240.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:24",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "txpool.fetch_max_ms": {
+      "value": 246.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:24",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "txpool.prune_p50_ms": {
+      "value": 38.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:24",
+      "evidence": "n=12; first=demos/scenario_b/logs/system.log.1:24",
+      "derivation": null
+    },
+    "txpool.prune_p95_ms": {
+      "value": 46.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:24",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "txpool.prune_max_ms": {
+      "value": 46.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:24",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "txpool.cache_p50_ms": {
+      "value": 3.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:24",
+      "evidence": "n=12; first=demos/scenario_b/logs/system.log.1:24",
+      "derivation": null
+    },
+    "txpool.cache_p95_ms": {
+      "value": 3.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:24",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "txpool.cache_max_ms": {
+      "value": 3.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:24",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "txpool.total_p50_ms": {
+      "value": 269.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:24",
+      "evidence": "n=12; first=demos/scenario_b/logs/system.log.1:24",
+      "derivation": null
+    },
+    "txpool.total_p95_ms": {
+      "value": 294.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:24",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "txpool.total_max_ms": {
+      "value": 304.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:24",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "core.proposer_fetch_p50_ms": {
+      "value": 213.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12; first=demos/scenario_b/logs/system.log.1:25",
+      "derivation": null
+    },
+    "core.proposer_fetch_p95_ms": {
+      "value": 240.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "core.proposer_fetch_max_ms": {
+      "value": 246.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "core.proposer_filter_p50_ms": {
+      "value": 12.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12; first=demos/scenario_b/logs/system.log.1:25",
+      "derivation": null
+    },
+    "core.proposer_filter_p95_ms": {
+      "value": 12.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "core.proposer_filter_max_ms": {
+      "value": 12.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "core.proposer_vm_p50_ms": {
+      "value": 516.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12; first=demos/scenario_b/logs/system.log.1:25",
+      "derivation": null
+    },
+    "core.proposer_vm_p95_ms": {
+      "value": 570.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "core.proposer_vm_max_ms": {
+      "value": 582.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "core.proposer_total_p50_ms": {
+      "value": 836.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12; first=demos/scenario_b/logs/system.log.1:25",
+      "derivation": null
+    },
+    "core.proposer_total_p95_ms": {
+      "value": 890.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "core.proposer_total_max_ms": {
+      "value": 902.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "core.proposer_new_snapshot_p50_ms": {
+      "value": 15.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12; first=demos/scenario_b/logs/system.log.1:25",
+      "derivation": null
+    },
+    "core.proposer_new_snapshot_p95_ms": {
+      "value": 15.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "core.proposer_new_snapshot_max_ms": {
+      "value": 15.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "core.proposer_db_tx_p50_ms": {
+      "value": 9.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12; first=demos/scenario_b/logs/system.log.1:25",
+      "derivation": null
+    },
+    "core.proposer_db_tx_p95_ms": {
+      "value": 9.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "core.proposer_db_tx_max_ms": {
+      "value": 9.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:25",
+      "evidence": "n=12",
+      "derivation": null
+    },
+    "consensus.sign_block_p50_ms": {
+      "value": 8.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:26",
+      "evidence": "n=14; first=demos/scenario_b/logs/system.log.1:26",
+      "derivation": null
+    },
+    "consensus.sign_block_p95_ms": {
+      "value": 9.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:26",
+      "evidence": "n=14",
+      "derivation": null
+    },
+    "consensus.sign_block_max_ms": {
+      "value": 9.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:26",
+      "evidence": "n=14",
+      "derivation": null
+    },
+    "consensus.sign_proposal_p50_ms": {
+      "value": 3.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:26",
+      "evidence": "n=14; first=demos/scenario_b/logs/system.log.1:26",
+      "derivation": null
+    },
+    "consensus.sign_proposal_p95_ms": {
+      "value": 4.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:26",
+      "evidence": "n=14",
+      "derivation": null
+    },
+    "consensus.sign_proposal_max_ms": {
+      "value": 4.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:26",
+      "evidence": "n=14",
+      "derivation": null
+    },
+    "consensus.propose_total_p50_ms": {
+      "value": 11.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:26",
+      "evidence": "n=14; first=demos/scenario_b/logs/system.log.1:26",
+      "derivation": null
+    },
+    "consensus.propose_total_p95_ms": {
+      "value": 13.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:26",
+      "evidence": "n=14",
+      "derivation": null
+    },
+    "consensus.propose_total_max_ms": {
+      "value": 13.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "demos/scenario_b/logs/system.log.1:26",
+      "evidence": "n=14",
+      "derivation": null
+    },
+    "txpool.fetch_share": {
+      "value": 0.7918,
+      "unit": "ratio",
+      "class": "SIMULATED",
+      "source": "derived: txpool.fetch_p50_ms / txpool.total_p50_ms",
+      "evidence": "n=12; first=demos/scenario_b/logs/system.log.1:24",
+      "derivation": null
+    },
+    "storage.put_block_writekvdb_share": {
+      "value": 0.7952,
+      "unit": "ratio",
+      "class": "SIMULATED",
+      "source": "derived: writeKvDB / put block total",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:7",
+      "derivation": null
+    },
+    "consensus.wal_save_share": {
+      "value": 0.9324,
+      "unit": "ratio",
+      "class": "SIMULATED",
+      "source": "derived: saveWal / WAL total",
+      "evidence": null,
+      "derivation": null
+    },
+    "network.block_interval_samples": {
+      "value": 48,
+      "unit": "count",
+      "class": "SIMULATED",
+      "source": "count of parsed 'commit block [H' interval values",
+      "evidence": null,
+      "derivation": null
+    },
+    "network.block_interval_cv": {
+      "value": 0.547,
+      "unit": "ratio",
+      "class": "SIMULATED",
+      "source": "derived: stdev(commit interval) / mean",
+      "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:8",
+      "derivation": null
+    },
+    "network.commit_skew_p50_ms": {
+      "value": 650.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "derived: per-height max-min commit timestamp across nodes",
+      "evidence": "per-height commit-time span across 12 heights",
+      "derivation": null
+    },
+    "network.commit_skew_p95_ms": {
+      "value": 650.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "derived: per-height max-min commit timestamp across nodes",
+      "evidence": "per-height commit-time span across 12 heights",
+      "derivation": null
+    },
+    "network.nodes_observed": {
+      "value": 4,
+      "unit": "count",
+      "class": "SIMULATED",
+      "source": "files: node1, node2, node3, node4",
+      "evidence": null,
+      "derivation": null
+    },
+    "log.heights_observed": {
+      "value": 12,
+      "unit": "count",
+      "class": "SIMULATED",
+      "source": "distinct heights with 'attempt enter new height'",
+      "evidence": null,
+      "derivation": null
+    },
+    "log.nonzero_rounds": {
+      "value": 1,
+      "unit": "count",
+      "class": "SIMULATED",
+      "source": "distinct non-zero TBFT rounds seen",
+      "evidence": null,
+      "derivation": null
+    },
+    "log.node_max_gap_ms": {
+      "value": 11205.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "max gap between consecutive timestamped lines of a single node",
+      "evidence": "node1: 2026-11-20 10:00:17.900 -> 2026-11-20 10:00:29.105",
+      "derivation": null
+    },
+    "log.all_node_silence_ms": {
+      "value": 10555.0,
+      "unit": "ms",
+      "class": "SIMULATED",
+      "source": "longest window with no log line from ANY node (gap in the union of all timestamps)",
+      "evidence": "2026-11-20 10:00:18.550 (node2) -> 2026-11-20 10:00:29.105 (node1)",
+      "derivation": null
+    },
+    "log.common_heights": {
+      "value": 12,
+      "unit": "count",
+      "class": "SIMULATED",
+      "source": "heights observed on all 4 nodes",
+      "evidence": null,
+      "derivation": null
+    },
+    "core.proposer_vm_to_interval_ratio": {
+      "value": 0.0506,
+      "unit": "ratio",
+      "class": "SIMULATED",
+      "source": "derived: max(proposer vm) / max(commit interval)",
+      "evidence": "worst block in the capture",
+      "derivation": null
+    },
+    "core.proposer_to_verify_vm_ratio": {
+      "value": 2.0,
+      "unit": "ratio",
+      "class": "SIMULATED",
+      "source": "derived: proposer vm max / follower verify vm max",
+      "evidence": null,
+      "derivation": null
+    },
+    "log.silence_to_interval_ratio": {
+      "value": 0.9178,
+      "unit": "ratio",
+      "class": "SIMULATED",
+      "source": "derived: all-node log silence / max commit interval (1.0 means the silence covers the whole slowest interval)",
+      "evidence": null,
+      "derivation": null
+    }
+  },
+  "rule_results": [
+    {
+      "id": "TP-001",
+      "title": "交易池取交易耗时占交易池总耗时主导",
+      "category": "txpool_congestion",
+      "severity": "high",
+      "priority": 3,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "txpool.fetch_p50_ms",
+        "txpool.total_p50_ms",
+        "txpool.fetch_share"
+      ],
+      "condition": "txpool.fetch_share >= 0.5 and txpool.fetch_p50_ms >= 50",
+      "bottleneck_type": "交易池拥塞",
+      "evidence_source": "system.log: 'FetchTxs, height:H'（txpool-normal）或 'FetchTxBatches, height:H'（txpool-batch）中的 fetch/total 字段",
+      "on_missing": "缺少 FetchTxs/FetchTxBatches 行 → MISSING_EVIDENCE；不得用 TPS 或区块高度自行反推",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "交易池内可打包交易数量大，取交易时逐笔校验/排序/去重",
+        "pending 队列过长（pool_size 配置偏大或上游发送速率超过出块吞吐）",
+        "交易池与共识/区块构造在同一进程内争抢 CPU"
+      ],
+      "recommendations": [
+        "核对 txpool.pool_size 与 batch_max_size，按实测出块能力下调池上限或启用批量池（txpool-batch）",
+        "在客户端侧限流，避免瞬时灌入超过单块可执行交易数",
+        "为 txpool 单独观测 fetch/prune 比例，确认瓶颈在取交易而不是清理"
+      ],
+      "verification_steps": [
+        "固定并发与交易大小，重复采集同一高度区间的 FetchTxs fetch/total",
+        "对照实验：仅调整 pool_size 一个变量，比较 fetch_p50 与 block interval 变化",
+        "判定阈值：fetch_p50 下降 ≥30% 且 total_p50 下降 ≥15% 视为有效"
+      ],
+      "status": "TRIGGERED",
+      "metrics": {
+        "txpool.fetch_p50_ms": 213.0,
+        "txpool.total_p50_ms": 269.0,
+        "txpool.fetch_share": 0.7918
+      },
+      "missing": []
+    },
+    {
+      "id": "TP-002",
+      "title": "交易池单块取交易绝对耗时过高",
+      "category": "txpool_congestion",
+      "severity": "medium",
+      "priority": 4,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "txpool.total_p50_ms"
+      ],
+      "condition": "txpool.total_p50_ms >= 200",
+      "bottleneck_type": "交易池拥塞",
+      "evidence_source": "system.log: 'FetchTxs, height:H' 的 total 字段（链自身计时）",
+      "on_missing": "缺少 txpool total 字段 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "单块打包交易数过多或交易体积过大",
+        "交易池索引/去重结构在大量 pending 交易下退化",
+        "磁盘或 CPU 资源竞争"
+      ],
+      "recommendations": [
+        "降低单块打包上限（block tx capacity）并观察 total 是否随之下跌",
+        "检查交易大小分布，限制超大 payload 交易",
+        "为交易池进程设置 CPU 亲和与内存上限，排除资源争抢"
+      ],
+      "verification_steps": [
+        "阶梯式改变 block tx capacity（如 500/1000/2000），记录 txpool.total_p50",
+        "同时记录 CPU 使用率，确认 total 与 CPU 同步变化",
+        "判定阈值：total_p50 回到 100ms 以下视为缓解"
+      ],
+      "status": "TRIGGERED",
+      "metrics": {
+        "txpool.total_p50_ms": 269.0
+      },
+      "missing": []
+    },
+    {
+      "id": "TP-003",
+      "title": "交易池清理（prune）耗时异常",
+      "category": "txpool_congestion",
+      "severity": "low",
+      "priority": 6,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "txpool.prune_p50_ms",
+        "txpool.total_p50_ms"
+      ],
+      "condition": "txpool.prune_p50_ms >= 30 and txpool.prune_p50_ms / txpool.total_p50_ms >= 0.3",
+      "bottleneck_type": "交易池拥塞",
+      "evidence_source": "system.log: 'FetchTxs' 的 prune 字段",
+      "on_missing": "缺 prune 字段 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "已上链交易未及时从池中移除，导致每次都要扫描大量失效交易",
+        "批量删除阈值配置不合理"
+      ],
+      "recommendations": [
+        "检查交易池 remove/prune 触发条件与批量大小",
+        "确认共识回调（commit 通知）及时送达交易池"
+      ],
+      "verification_steps": [
+        "对比 prune 峰值与 commit 回调延迟",
+        "判定阈值：prune_p50 降到 total 的 10% 以下"
+      ],
+      "status": "NOT_TRIGGERED",
+      "metrics": {
+        "txpool.prune_p50_ms": 38.0,
+        "txpool.total_p50_ms": 269.0
+      },
+      "missing": []
+    },
+    {
+      "id": "TP-004",
+      "title": "单块交易数接近配置上限（打包受限而非取交易慢）",
+      "category": "txpool_congestion",
+      "severity": "medium",
+      "priority": 4,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "block.txs_max",
+        "config.block_tx_capacity"
+      ],
+      "condition": "block.txs_max >= config.block_tx_capacity * 0.8",
+      "bottleneck_type": "交易池拥塞（单块容量受限）",
+      "evidence_source": "system.log 'put block[H] ... (txs:N, bytes:B)' 的 txs 与 bc1.yml block.block_tx_capacity",
+      "on_missing": "缺 put block 的 txs 字段或 bc1.yml 容量 → MISSING_EVIDENCE",
+      "fact_scope": "该规则只比较「单块实际交易数」与配置容量。触发说明区块被容量截断，可能伴随 pending 堆积；不触发说明该批次不是容量受限，但不能说明交易池没有排队（排队深度需要额外指标）。",
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "上游发送速率超过单块可执行交易数，pending 队列持续增长",
+        "单块容量配置偏小，无法消化突发流量"
+      ],
+      "recommendations": [
+        "先确认 fetch/total 与单块交易数同时升高，再考虑提高 block_tx_capacity",
+        "在客户端侧按实测出块能力限流，避免 pending 无界增长"
+      ],
+      "verification_steps": [
+        "固定发送速率，阶梯调整 block_tx_capacity（500/1000/2000），记录 pending 深度与 interval",
+        "判定阈值：pending 深度不再随发送时间线性增长"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "block.txs_max",
+        "config.block_tx_capacity"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "EX-001",
+      "title": "合约方法单次执行（CallMethod）绝对耗时过高",
+      "category": "execution_bottleneck",
+      "severity": "high",
+      "priority": 2,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "vm.call_method_p50_ms"
+      ],
+      "condition": "vm.call_method_p50_ms >= 50",
+      "bottleneck_type": "交易执行瓶颈",
+      "evidence_source": "VM harness: T6 call_before -> T7 call_return 的 P50（MEASURED_INSTRUMENTED）",
+      "on_missing": "未做动态测量或方法不被支持 → MISSING_EVIDENCE（不得用静态指令数代替）",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "合约算法本身复杂度高（大数运算/哈希/序列化）",
+        "解释执行开销与宿主调用往返",
+        "gas 计量与参数编解码占比较高"
+      ],
+      "recommendations": [
+        "对热点方法做算法层优化（减少大数迭代次数、复用 buffer、避免重复序列化）",
+        "把可预计算的结果前移到链下，链上只存校验摘要",
+        "在函数级动态采样可用前，用对照实验（改算法前后）验证收益"
+      ],
+      "verification_steps": [
+        "同一输入、同一节点、同一采样数下对比优化前后 call_method_p50/p95",
+        "保持 gas 上限与参数不变，仅改合约逻辑",
+        "判定阈值：call_method_p50 下降 ≥20% 且 correctness.ok 仍为 true"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "vm.call_method_p50_ms"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "EX-002",
+      "title": "执行时间主要消耗在合约业务体（guest business）",
+      "category": "execution_bottleneck",
+      "severity": "medium",
+      "priority": 3,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "vm.guest_business_share",
+        "vm.guest_business_p50_ms"
+      ],
+      "condition": "vm.guest_business_share >= 0.6 and vm.guest_business_p50_ms >= 2",
+      "bottleneck_type": "交易执行瓶颈",
+      "evidence_source": "VM harness: business_before -> business_return 占 call_method 的比例（MEASURED_INSTRUMENTED）",
+      "on_missing": "未做动态测量 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "合约算法（如 math/big 大数运算）主导执行时间",
+        "循环次数与输入规模线性相关",
+        "频繁内存分配导致 GC 压力"
+      ],
+      "recommendations": [
+        "优化算法复杂度或减少迭代次数",
+        "预分配大数/切片容量，减少逃逸与 GC",
+        "将可并行的纯计算拆分为多次交易或链下计算"
+      ],
+      "verification_steps": [
+        "改变输入规模（n=10/100/1000），记录 guest_business_p50 的增长斜率",
+        "同时采集闭包/GC 指标或原生 Go benchmark 作为算法成本代理",
+        "判定阈值：同输入下斜率下降 ≥20%"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "vm.guest_business_share",
+        "vm.guest_business_p50_ms"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "EX-003",
+      "title": "Fresh VM 实例创建/初始化成本与单次调用耗时处于同一量级",
+      "category": "execution_bottleneck",
+      "severity": "high",
+      "priority": 2,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "vm.instance_to_call_p50_ratio",
+        "vm.new_instance_total_p50_ms"
+      ],
+      "condition": "vm.instance_to_call_p50_ratio >= 0.5 and vm.new_instance_total_p50_ms >= 3",
+      "bottleneck_type": "交易执行瓶颈（阶段开销，不是交易总耗时占比）",
+      "evidence_source": "VM harness: new_instance_total(T0->T3) 与 call_method(T6->T7) 的 P50 之比；两者均含 trace 插桩成本",
+      "on_missing": "未做动态测量 → MISSING_EVIDENCE",
+      "fact_scope": "该比值只是两个阶段 P50 的比值（实例创建 / 单次调用），不是单笔交易端到端耗时占比；两侧样本口径可能不同（实例侧含池填充，调用侧含 fresh+reuse），只能作量级对比。证据为 MEASURED_INSTRUMENTED（trace 插桩），只能支持阶段开销观察，不能直接断定无扰动性能瓶颈。",
+      "root_cause_hypotheses": [
+        "实例池未命中或每次交易都走 fresh 实例（需池命中率/复用路径日志确认）",
+        "WASI _start 或 Store/Instance 初始化成本偏高（需拆分 instantiate 与 _start 确认）",
+        "实例创建位于交易关键路径且串行执行（需线程/队列证据确认）"
+      ],
+      "probable_causes": [
+        "实例创建/初始化路径与调用路径处于同一量级，值得优先核查"
+      ],
+      "recommendations": [
+        "优先降低 fresh 实例的创建与初始化成本：复用已编译模块/预热 Store、精简 _start 初始化工作，并用同输入 A/B 复测",
+        "确认实例创建是否位于交易关键路径并串行执行；若是，评估并发创建或启动期预热",
+        "（备选对照方案，不是默认建议）实例复用：仅先在只读方法上验证状态隔离、gas 与返回值一致后，才可作为对照实验比较 fresh/reuse"
+      ],
+      "verification_steps": [
+        "保持 correctness.ok=true，对比优化 fresh 创建/初始化前后 new_instance_total_p50、wasi_start_p50",
+        "分离 instantiate 与 _start 两个阶段，确认成本落点（本 harness 已有分阶段数据）",
+        "判定阈值：instance_to_call_p50_ratio < 0.3 且 correctness.ok 保持 true；注意该阈值只针对阶段比值",
+        "实例复用只作为对照实验：必须同时验证状态隔离、gas 与返回值一致，不得默认启用"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "vm.instance_to_call_p50_ratio",
+        "vm.new_instance_total_p50_ms"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "EX-004",
+      "title": "插桩成本在测量区间中占比过高，动态结论受限",
+      "category": "execution_bottleneck",
+      "severity": "medium",
+      "priority": 5,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "vm.trace_overhead_floor_ratio",
+        "vm.instrumentation_reference_ms"
+      ],
+      "condition": "vm.trace_overhead_floor_ratio >= 0.25",
+      "bottleneck_type": "交易执行瓶颈（测量口径问题）",
+      "evidence_source": "trace 每个标记点对整个 linear memory 做 SHA-256 的实测参考值 / call_method_p50",
+      "on_missing": "缺少插桩参考值 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "instance_lifecycle_trace.go 无条件对整块内存做 SHA-256（8 MiB 量级）",
+        "标记点位于被测区间内部，计时包含哈希与 stdout 锁"
+      ],
+      "recommendations": [
+        "把该结论标记为『需要无扰动复测』，不要据此定容量",
+        "用同一台机器的原生 Go benchmark 仅作算法成本代理，不做差值修正",
+        "若要无扰动基线，需要另行实现可关闭 trace 的诊断测试（当前不在只读范围内）"
+      ],
+      "verification_steps": [
+        "在同一机器实测 8 MiB SHA-256 耗时，确认与报告参考值一致",
+        "以 pow2 缩小内存页数重测，观察区间耗时是否随之下降",
+        "判定阈值：插桩占比 <10% 时才可把测量值当作接近无扰动"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "vm.trace_overhead_floor_ratio",
+        "vm.instrumentation_reference_ms"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "EX-005",
+      "title": "区块构造阶段 VM 执行占比过高",
+      "category": "execution_bottleneck",
+      "severity": "medium",
+      "priority": 3,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "core.proposer_vm_p50_ms",
+        "core.proposer_total_p50_ms"
+      ],
+      "condition": "core.proposer_vm_p50_ms / core.proposer_total_p50_ms >= 0.4 and core.proposer_vm_p50_ms >= 50",
+      "bottleneck_type": "交易执行瓶颈",
+      "evidence_source": "system.log: 'proposer success [H]' 的 vm 与 total 字段（core proposer 计时）",
+      "on_missing": "缺 proposer success 行 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "区块内交易执行串行，单笔执行耗时叠加",
+        "合约方法复杂度高或实例冷启动"
+      ],
+      "recommendations": [
+        "优先优化执行耗时最高的合约方法（见 EX-001/EX-002）",
+        "评估提高并行执行度或缩短单块交易数"
+      ],
+      "verification_steps": [
+        "固定交易集合，比较优化合约前后的 proposer vm 字段",
+        "判定阈值：vm/total 占比下降 ≥10 个百分点"
+      ],
+      "status": "TRIGGERED",
+      "metrics": {
+        "core.proposer_vm_p50_ms": 516.0,
+        "core.proposer_total_p50_ms": 836.0
+      },
+      "missing": []
+    },
+    {
+      "id": "EX-006",
+      "title": "链内单笔合约调用执行耗时（executionTime）过高或存在超长尾",
+      "category": "execution_bottleneck",
+      "severity": "critical",
+      "priority": 1,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "vm.tx_exec_p95_ms",
+        "vm.tx_exec_max_ms"
+      ],
+      "condition": "vm.tx_exec_p95_ms >= 1000 or vm.tx_exec_max_ms >= 10000",
+      "bottleneck_type": "交易执行瓶颈",
+      "evidence_source": "system.log: 'invoke vm, tx id:..., contractName:..., contractMethod:..., runtime type:WASMER, ... executionTime:<Go Duration>'（链自身计时，每笔一条）",
+      "on_missing": "缺少 WASMER 的 invoke vm 行 → MISSING_EVIDENCE；不得用静态指令数或区块平均耗时替代",
+      "fact_scope": "executionTime 是链侧对整次 VM 调用的计时，包含等待可用实例/调度排队的时间，不等于 guest 合约 CPU 时间。最大值与 P95 只能说明「调用层」出现超长耗时，不能定位到具体函数，也不能据此判定是算法、实例创建还是排队。",
+      "root_cause_hypotheses": [
+        "超长执行期间进程 CPU 占用很低，说明耗时来自等待而不是计算（需 CPU/goroutine 证据确认）",
+        "同一区块内多笔调用同时等待同一资源（实例池/状态库锁）"
+      ],
+      "probable_causes": [
+        "合约方法本身计算量大（大输入、循环、序列化）",
+        "WASM 实例创建/初始化成本叠加在每笔调用上",
+        "VM 实例池耗尽，调用在队列中等待（CPU 可能并不高）",
+        "单笔交易阻塞了同一批次的其他调用（锁/资源竞争）"
+      ],
+      "recommendations": [
+        "取出最慢的那笔交易，按区块高度对齐 proposer/verify 的 vm 字段，确认是同批阻塞还是单笔慢",
+        "采集执行期间的进程 CPU、RSS、goroutine 数与 VM 实例创建数，区分计算型与等待型",
+        "在函数级动态采样可用前，用相同输入的 A/B 合约版本对比 executionTime 分布"
+      ],
+      "verification_steps": [
+        "固定交易集合与并发，重复采集 executionTime 的 P50/P95/max，确认长尾可复现",
+        "同时记录节点 CPU 秒数：若 CPU 远小于 executionTime，则属等待型而非计算型",
+        "判定阈值：P95 下降 ≥30% 且 correctness/结果一致"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "vm.tx_exec_p95_ms",
+        "vm.tx_exec_max_ms"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "EX-007",
+      "title": "最慢区块的出块间隔几乎全部由 proposer 的 VM 阶段解释",
+      "category": "execution_bottleneck",
+      "severity": "critical",
+      "priority": 1,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "core.proposer_vm_max_ms",
+        "core.commit_interval_max_ms"
+      ],
+      "condition": "core.commit_interval_max_ms > 0 and core.proposer_vm_max_ms / core.commit_interval_max_ms >= 0.5",
+      "bottleneck_type": "交易执行瓶颈",
+      "evidence_source": "system.log: 'proposer success [H]' 的 vm 字段 与 'commit block [H' 的 interval 字段（同一节点、同一高度）",
+      "on_missing": "缺 proposer success 或 commit interval → MISSING_EVIDENCE",
+      "fact_scope": "这是「最慢区块」的区间对比：proposer 的 vm 阶段（链侧计时，含 VM 调度等待）占了出块间隔的主要部分。它不能证明 guest 合约的 CPU 成本，也不能排除同批交易中的阻塞等待；需要与 executionTime 分布、CPU 使用率共同判断。",
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "单块交易数大且每笔执行耗时长",
+        "VM 实例创建/调度在该批次内被串行化",
+        "某笔交易长时间阻塞，拖住整批执行"
+      ],
+      "recommendations": [
+        "优先处理 EX-006 的最慢交易，再复测该高度的 proposer vm 字段",
+        "评估限制单块交易数与执行超时，避免单块无限期拉长",
+        "用 CPU/内存曲线确认执行阶段是计算饱和还是等待"
+      ],
+      "verification_steps": [
+        "固定同一交易集合重放，比较优化前后的 proposer vm 与 interval",
+        "判定阈值：proposer_vm / interval < 0.3 且 interval 回到同一数量级"
+      ],
+      "status": "NOT_TRIGGERED",
+      "metrics": {
+        "core.proposer_vm_max_ms": 582.0,
+        "core.commit_interval_max_ms": 11500.0
+      },
+      "missing": []
+    },
+    {
+      "id": "EX-008",
+      "title": "存在超长（≥60s）合约调用，疑似等待/阻塞而非计算",
+      "category": "execution_bottleneck",
+      "severity": "high",
+      "priority": 1,
+      "fact_class": "HYPOTHESIS",
+      "requires": [
+        "vm.tx_exec_over_60s",
+        "vm.tx_exec_over_60s_ratio"
+      ],
+      "condition": "vm.tx_exec_over_60s > 0",
+      "bottleneck_type": "交易执行瓶颈（阻塞型）",
+      "evidence_source": "system.log: 'invoke vm, ... executionTime:<Go Duration>' 中 ≥60s 的调用计数",
+      "on_missing": "缺 WASMER invoke 行 → MISSING_EVIDENCE",
+      "fact_scope": "只说明存在超长调用。是否属于锁/实例池/IO 等待，需要 CPU、goroutine、VM 实例数与锁竞争证据；日志本身不能区分阻塞与超长计算。",
+      "root_cause_hypotheses": [
+        "多笔超长调用的结束时间几乎相同 → 更像共享资源释放，而非各自计算"
+      ],
+      "probable_causes": [
+        "同批调用争用同一锁（状态库/实例池），形成长尾",
+        "VM 实例池耗尽，调用排队直到有实例释放",
+        "单笔合约进入超长计算且没有 gas/超时截断"
+      ],
+      "recommendations": [
+        "按结束时间聚类超长调用；若集中在同一时刻，优先排查锁与实例池",
+        "采集执行窗口内的进程 CPU 秒数：CPU 远小于 executionTime 即为等待型",
+        "为该批次加执行超时/单块交易数上限，避免整块被少数调用拖死"
+      ],
+      "verification_steps": [
+        "重放同一批交易，记录超长调用数、结束时间分布与 CPU/RSS/goroutine",
+        "判定阈值：超长调用数为 0，或 CPU 占满 executionTime 的时长（证明是计算而非等待）"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "vm.tx_exec_over_60s",
+        "vm.tx_exec_over_60s_ratio"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "EX-009",
+      "title": "全节点日志同步静默：链侧计时跨越静默窗口",
+      "category": "execution_bottleneck",
+      "severity": "high",
+      "priority": 2,
+      "fact_class": "HYPOTHESIS",
+      "requires": [
+        "log.all_node_silence_ms",
+        "core.commit_interval_max_ms"
+      ],
+      "condition": "log.all_node_silence_ms >= 60000",
+      "bottleneck_type": "交易执行瓶颈（计时含静默窗口）",
+      "evidence_source": "多节点 system.log 时间戳并集中的最大空档（该窗口内没有任何节点输出过一行日志）",
+      "on_missing": "只有单节点或不含时间戳的日志 → MISSING_EVIDENCE（全节点静默需要至少两个节点的时间戳并集）",
+      "fact_scope": "只证明该窗口内日志完全静默、且 vm / executionTime / interval 等链侧计时跨越了该窗口。不能证明是主机级停顿、GC、日志 IO 还是等待提名者：四节点同时静默既可能是主机/磁盘整体卡住，也可能是四个节点都在等同一个提案者。必须用主机 CPU/IO 监控或外部心跳确认，不能把日志静默直接等同于网络故障或主机故障。",
+      "root_cause_hypotheses": [
+        "四节点恢复时间相差不足 100ms，更像共享主机级恢复而非各自独立恢复（需主机监控确认）"
+      ],
+      "probable_causes": [
+        "节点所在主机整体卡顿（CPU/IO/内存压力、swap），进程长时间得不到调度",
+        "日志输出路径阻塞（同步写、磁盘写满、单笔日志体积过大）",
+        "四个节点都在等同一个提案者，而提案者侧长时间没有输出",
+        "主机休眠、容器被挂起或采集器中断（此时日志缺失不代表链卡住）"
+      ],
+      "recommendations": [
+        "先确认该窗口内是否还有其它证据（主机监控、外部心跳、RPC 响应）证明进程仍在运行",
+        "把跨静默窗口的 executionTime / vm 值单独标注，不用于估算合约 CPU 成本",
+        "检查日志级别与单笔日志体积（DEBUG 级状态读写），避免日志 IO 反过来拖慢执行"
+      ],
+      "verification_steps": [
+        "对齐主机 CPU/IO/网络采样与静默窗口，采样间隔必须小于 1 分钟",
+        "增加不经过日志文件的独立心跳或外部探针，确认静默期进程是否被调度",
+        "判定阈值：静默窗口消失，且 vm / executionTime 最大值不再等于静默时长"
+      ],
+      "status": "NOT_TRIGGERED",
+      "metrics": {
+        "log.all_node_silence_ms": 10555.0,
+        "core.commit_interval_max_ms": 11500.0
+      },
+      "missing": []
+    },
+    {
+      "id": "CS-001",
+      "title": "Proposal 阶段耗时过长",
+      "category": "consensus_delay",
+      "severity": "critical",
+      "priority": 1,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "consensus.proposal_p50_ms"
+      ],
+      "condition": "consensus.proposal_p50_ms >= 1000",
+      "bottleneck_type": "共识延迟",
+      "evidence_source": "system.log: 'consensus cost: {\"Height\":H,...}' 的 Proposal 字段（Go Duration 字符串，需正确解析）",
+      "on_missing": "缺 consensus cost 行 → MISSING_EVIDENCE；注意不能用旧脚本的整数截断解析",
+      "fact_scope": "Proposal 是共识轮内的阶段计时。当区块构造/交易执行在提案之前完成时，Proposal 阶段可能只是下游等待，不能据此把根因归给共识算法本身；需与 proposer vm、txpool 字段按高度对齐后再归因。",
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "交易池取交易/区块构造慢，导致提案迟迟不能发出",
+        "主节点 CPU 饱和或磁盘慢",
+        "提案被反复重发（视图切换）"
+      ],
+      "recommendations": [
+        "先排除交易池与执行瓶颈（TP-*/EX-*），Proposal 阶段常是它们的下游",
+        "检查主节点资源使用（CPU/IO）与日志中的视图切换次数",
+        "核对 TBFT 超时参数与网络 RTT 是否匹配"
+      ],
+      "verification_steps": [
+        "按高度对齐 Proposal 与 txpool/proposer 字段，确认时间去向",
+        "在同一高度区间对比主节点切换前后",
+        "判定阈值：proposal_p50 < 500ms"
+      ],
+      "status": "TRIGGERED",
+      "metrics": {
+        "consensus.proposal_p50_ms": 1470.0
+      },
+      "missing": []
+    },
+    {
+      "id": "CS-002",
+      "title": "Prevote/Precommit 投票阶段耗时过长",
+      "category": "consensus_delay",
+      "severity": "high",
+      "priority": 2,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "consensus.prevote_p50_ms",
+        "consensus.precommit_p50_ms"
+      ],
+      "condition": "consensus.prevote_p50_ms >= 500 or consensus.precommit_p50_ms >= 500",
+      "bottleneck_type": "共识延迟",
+      "evidence_source": "system.log: 'consensus cost' 的 Prevote/Precommit 字段",
+      "on_missing": "缺 consensus cost 行 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "投票消息传播慢或丢包重传",
+        "从节点验证区块慢（含 VM 重放）",
+        "节点间时钟/网络抖动"
+      ],
+      "recommendations": [
+        "先看 NW-001/CS-003 排除网络与 WAL 因素",
+        "检查从节点 verify success 的 vm 字段，确认验证是否拖慢投票",
+        "核对 gossip/共识消息队列是否积压"
+      ],
+      "verification_steps": [
+        "对比各节点同一高度的投票时间戳",
+        "引入网络延迟注入对照（隔离环境）",
+        "判定阈值：prevote_p50 与 precommit_p50 均 < 200ms"
+      ],
+      "status": "NOT_TRIGGERED",
+      "metrics": {
+        "consensus.prevote_p50_ms": 125.0,
+        "consensus.precommit_p50_ms": 90.0
+      },
+      "missing": []
+    },
+    {
+      "id": "CS-003",
+      "title": "共识 WAL 落盘耗时过高",
+      "category": "consensus_delay",
+      "severity": "high",
+      "priority": 2,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "consensus.wal_save_p50_ms"
+      ],
+      "condition": "consensus.wal_save_p50_ms >= 100",
+      "bottleneck_type": "共识延迟",
+      "evidence_source": "system.log: '(H/R/PRECOMMIT) consensus save wal' 的 total 字段",
+      "on_missing": "缺 consensus save wal 行 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "WAL 所在磁盘 IOPS 不足或与其他写放大叠加",
+        "marshal 数据量大（区块/投票集合大）",
+        "fsync 策略过于保守"
+      ],
+      "recommendations": [
+        "把 WAL 放到独立低延迟磁盘，避免与状态库争用",
+        "检查 marshalData/marshalEntry 占比，必要时减少冗余字段",
+        "评估批量提交/异步刷盘策略（需保证崩溃一致性）"
+      ],
+      "verification_steps": [
+        "记录 wal total 与磁盘 await/util 的同期曲线",
+        "更换磁盘或目录后重测",
+        "判定阈值：wal_save_p50 < 30ms"
+      ],
+      "status": "TRIGGERED",
+      "metrics": {
+        "consensus.wal_save_p50_ms": 138.0
+      },
+      "missing": []
+    },
+    {
+      "id": "CS-004",
+      "title": "出块间隔过长",
+      "category": "consensus_delay",
+      "severity": "critical",
+      "priority": 1,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "core.commit_interval_p50_ms"
+      ],
+      "condition": "core.commit_interval_p50_ms >= 3000",
+      "bottleneck_type": "共识延迟",
+      "evidence_source": "system.log: 'commit block [H' 的 interval 字段（节点两次提交间隔）",
+      "on_missing": "缺 commit block 行 → MISSING_EVIDENCE",
+      "fact_scope": "interval 是节点本地两次提交的墙钟差，含区块构造、执行、共识与落盘的全过程，不能直接归因于共识算法。间隔样本呈双峰（多数正常块 + 个别超长块）时 P50 落在两峰之间，必须同时看 max 与单块交易数。",
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "共识超时参数过大或频繁视图切换",
+        "交易不足导致空块等待（需结合交易提交速率判断）",
+        "上游阶段（交易池/执行/存储）累计变慢"
+      ],
+      "recommendations": [
+        "先判断是『无交易等待』还是『有交易但慢』：对比 txpool total 与 interval",
+        "核对共识超时与出块间隔配置",
+        "排除下游执行/存储瓶颈"
+      ],
+      "verification_steps": [
+        "以固定交易发送速率重测 interval",
+        "统计视图切换次数与轮次分布（不要只看 round 0）",
+        "判定阈值：interval_p50 接近配置出块间隔（±20%）"
+      ],
+      "status": "TRIGGERED",
+      "metrics": {
+        "core.commit_interval_p50_ms": 7200.0
+      },
+      "missing": []
+    },
+    {
+      "id": "CS-005",
+      "title": "出块间隔远超配置的出块间隔",
+      "category": "consensus_delay",
+      "severity": "high",
+      "priority": 2,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "core.commit_interval_max_ms",
+        "config.block_interval_ms"
+      ],
+      "condition": "config.block_interval_ms > 0 and core.commit_interval_max_ms / config.block_interval_ms >= 20",
+      "bottleneck_type": "共识延迟（配置对照）",
+      "evidence_source": "'commit block [H' 的 interval 字段 与 bc1.yml block.block_interval",
+      "on_missing": "缺 commit interval 或 bc1.yml block_interval → MISSING_EVIDENCE",
+      "fact_scope": "只说明实测出块间隔远大于配置值。配置的 block_interval 是最小区块间隔，不等于出块上限；当 VM 执行阶段占据主要时间时，该偏差的根因在执行侧而不是共识参数。需要用 proposer vm 与 executionTime 排除。",
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "区块构造/交易执行耗时远超最小出块间隔",
+        "交易不足导致空等（需结合 txs 与发送速率判断）",
+        "共识超时/视图切换（需看轮次分布）"
+      ],
+      "recommendations": [
+        "先用 EX-006/EX-007 排除执行阶段，再考虑共识参数",
+        "不要仅凭该比值调整 block_interval；它不能解释执行侧耗时"
+      ],
+      "verification_steps": [
+        "固定交易集合重放，比较 interval 与 proposer vm 的同步变化",
+        "判定阈值：interval 降至配置值的同一数量级"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "config.block_interval_ms"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "CS-006",
+      "title": "出现超时重提轮（round > 0）",
+      "category": "consensus_delay",
+      "severity": "high",
+      "priority": 2,
+      "fact_class": "HYPOTHESIS",
+      "requires": [
+        "consensus.timeout_round_pairs",
+        "consensus.round_pairs"
+      ],
+      "condition": "consensus.timeout_round_pairs > 0",
+      "bottleneck_type": "共识延迟（超时重提）",
+      "evidence_source": "system.log 'consensus cost' 的 Rounds 键（Round=0 为正常轮，Round>0 为超时后重提）",
+      "on_missing": "缺 consensus cost 行 → MISSING_EVIDENCE（不得用 0 代替「没有超时」）",
+      "fact_scope": "只统计是否存在 round>0 的轮次，并区分正常轮与超时重提轮。超时的原因可能是网络、时钟、节点卡顿或提案者慢，日志本身不足以归因。",
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "提案未在超时前到达/处理",
+        "节点间时钟不同步或网络抖动",
+        "提案者所在节点执行或 IO 卡顿"
+      ],
+      "recommendations": [
+        "先按高度对齐超时轮与 proposer vm / verify vm，确认是否由执行侧拖慢",
+        "核对 NTP 与共识超时参数是否匹配实际 RTT"
+      ],
+      "verification_steps": [
+        "统计每高度轮次分布，定位首次超时的高度",
+        "在同步时钟后复测轮次分布",
+        "判定阈值：连续 N 个高度均为 round 0"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "consensus.timeout_round_pairs",
+        "consensus.round_pairs"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "NW-001",
+      "title": "多节点提交时间偏差过大（跨节点时钟口径）",
+      "category": "network_communication",
+      "severity": "high",
+      "priority": 3,
+      "fact_class": "HYPOTHESIS",
+      "requires": [
+        "network.commit_skew_p50_ms",
+        "network.nodes_observed"
+      ],
+      "condition": "network.commit_skew_p50_ms >= 300 and network.nodes_observed >= 2",
+      "bottleneck_type": "网络通信问题",
+      "evidence_source": "多节点 system.log 的 'commit block [H' 行首时间戳，同一高度 max-min",
+      "on_missing": "只有单节点日志 → MISSING_EVIDENCE（单节点无法计算跨节点偏差）",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "节点间网络 RTT 高或丢包重传",
+        "节点时钟未做 NTP 同步（此时偏差不代表网络）",
+        "个别节点处理慢，提交滞后"
+      ],
+      "recommendations": [
+        "先确认所有节点 NTP 同步状态，再解释该指标",
+        "检查跨节点网络 RTT 与丢包率",
+        "定位滞后节点：保留每节点提交时间，不要只保留平均值"
+      ],
+      "verification_steps": [
+        "在同步时钟后重测 commit skew",
+        "对比 ping/共识消息 RTT 与 skew 的相关性",
+        "判定阈值：同步时钟后 skew_p50 < 100ms"
+      ],
+      "status": "TRIGGERED",
+      "metrics": {
+        "network.commit_skew_p50_ms": 650.0,
+        "network.nodes_observed": 4.0
+      },
+      "missing": []
+    },
+    {
+      "id": "NW-002",
+      "title": "出块间隔抖动过大（仅抖动信号，不单独作为网络证据）",
+      "category": "network_communication",
+      "severity": "medium",
+      "priority": 4,
+      "fact_class": "HYPOTHESIS",
+      "requires": [
+        "network.block_interval_cv",
+        "network.block_interval_samples",
+        "core.commit_interval_p50_ms"
+      ],
+      "condition": "network.block_interval_samples >= 5 and network.block_interval_cv >= 0.5 and core.commit_interval_p50_ms >= 1000",
+      "bottleneck_type": "网络通信问题",
+      "evidence_source": "system.log: 'commit block [H' 的 interval 字段序列（P50 与变异系数）",
+      "on_missing": "缺 commit interval 序列或样本 <5 → MISSING_EVIDENCE",
+      "fact_scope": "抖动本身不是网络证据：执行长尾、GC、交易到达不均都会造成 interval 方差。当 EX-006/EX-007 触发时不得把抖动归因为网络；只有配合 RTT/丢包/时钟同步证据才能升级。样本少于 5 个时 CV 不可解释，规则降级为 MISSING_EVIDENCE。",
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "单块执行长尾拉长个别出块间隔（先看 EX-006/EX-007）",
+        "GC 或磁盘抖动",
+        "交易到达不均匀（突发流量）",
+        "网络抖动导致投票/提案偶发超时（需 RTT/丢包证据）"
+      ],
+      "recommendations": [
+        "同时观察 CPU/GC 与网络指标，区分抖动来源",
+        "限制突发流量，使用恒定发送速率复测"
+      ],
+      "verification_steps": [
+        "恒定速率压测（隔离环境）对比 CV",
+        "判定阈值：interval CV < 0.3"
+      ],
+      "status": "TRIGGERED",
+      "metrics": {
+        "network.block_interval_cv": 0.547,
+        "network.block_interval_samples": 48.0,
+        "core.commit_interval_p50_ms": 7200.0
+      },
+      "missing": []
+    },
+    {
+      "id": "NW-003",
+      "title": "提交时间偏差长尾过大",
+      "category": "network_communication",
+      "severity": "medium",
+      "priority": 4,
+      "fact_class": "HYPOTHESIS",
+      "requires": [
+        "network.commit_skew_p95_ms",
+        "network.nodes_observed"
+      ],
+      "condition": "network.commit_skew_p95_ms >= 1000 and network.nodes_observed >= 2",
+      "bottleneck_type": "网络通信问题",
+      "evidence_source": "多节点 'commit block [H' 时间戳，同一高度 max-min 的 P95",
+      "on_missing": "只有单节点日志 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "偶发网络重传/超时",
+        "某节点间歇性 IO 或 GC 停顿"
+      ],
+      "recommendations": [
+        "保留每节点时间序列，定位偶发滞后的具体节点",
+        "检查该节点 GC/IO 峰值与长尾是否重合"
+      ],
+      "verification_steps": [
+        "定位长尾高度，逐节点对比 commit 时间",
+        "判定阈值：skew_p95 < 300ms 且无单节点持续滞后"
+      ],
+      "status": "NOT_TRIGGERED",
+      "metrics": {
+        "network.commit_skew_p95_ms": 650.0,
+        "network.nodes_observed": 4.0
+      },
+      "missing": []
+    },
+    {
+      "id": "ST-001",
+      "title": "区块落盘（put block）耗时过高",
+      "category": "state_database",
+      "severity": "high",
+      "priority": 2,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "storage.put_block_total_p50_ms"
+      ],
+      "condition": "storage.put_block_total_p50_ms >= 150",
+      "bottleneck_type": "状态数据库性能问题",
+      "evidence_source": "system.log: 'put block[H] quick' 或 'put block[H] common' 的 total 字段",
+      "on_missing": "缺 put block 行 → MISSING_EVIDENCE",
+      "fact_scope": "该规则是绝对阈值，不看出块间隔。出块间隔远大于该值（例如执行阶段占主导）时，落盘耗时不是根因；必须与该轮 commit interval 对比后再排优先级。",
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "磁盘写带宽/IOPS 不足或写放大",
+        "批量写批次过大或过小",
+        "状态库与 WAL 共用磁盘"
+      ],
+      "recommendations": [
+        "将状态库放到独立 SSD/NVMe，避免与 WAL/日志争用",
+        "调整 writeBatch 批次大小与缓存",
+        "检查是否开启了不必要的同步刷盘"
+      ],
+      "verification_steps": [
+        "记录 put block total 与磁盘 await/util 同步曲线",
+        "更换磁盘或调整批次后重测",
+        "判定阈值：put_block_total_p50 < 60ms"
+      ],
+      "status": "TRIGGERED",
+      "metrics": {
+        "storage.put_block_total_p50_ms": 273.5
+      },
+      "missing": []
+    },
+    {
+      "id": "ST-002",
+      "title": "落盘时间里 KVDB 写入占主导",
+      "category": "state_database",
+      "severity": "medium",
+      "priority": 3,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "storage.put_block_writekvdb_p50_ms",
+        "storage.put_block_total_p50_ms",
+        "storage.put_block_writekvdb_share"
+      ],
+      "condition": "storage.put_block_writekvdb_share >= 0.5 and storage.put_block_writekvdb_p50_ms >= 50",
+      "bottleneck_type": "状态数据库性能问题",
+      "evidence_source": "system.log: 'put block[H] common' 的 writeKvDB/total 字段（quick 模式对应 writeBatchChan）",
+      "on_missing": "缺 writeKvDB/writeBatchChan 字段 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "状态库写入路径成为唯一瓶颈（marshal/缓存不慢）",
+        "键值分布导致写放大或 compaction 峰值"
+      ],
+      "recommendations": [
+        "调整 LevelDB/RocksDB 写缓冲与 compaction 参数",
+        "评估批量写与 WAL 分离",
+        "减少单块状态写入量（合约状态设计优化）"
+      ],
+      "verification_steps": [
+        "对照 quick/common 两种落盘模式的占时结构",
+        "判定阈值：writeKvDB 占比 < 40%"
+      ],
+      "status": "TRIGGERED",
+      "metrics": {
+        "storage.put_block_writekvdb_p50_ms": 217.5,
+        "storage.put_block_total_p50_ms": 273.5,
+        "storage.put_block_writekvdb_share": 0.7952
+      },
+      "missing": []
+    },
+    {
+      "id": "ST-003",
+      "title": "区块提交的数据库阶段耗时过高",
+      "category": "state_database",
+      "severity": "high",
+      "priority": 2,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "core.commit_db_p50_ms",
+        "core.commit_total_p50_ms"
+      ],
+      "condition": "core.commit_db_p50_ms >= 100",
+      "bottleneck_type": "状态数据库性能问题",
+      "evidence_source": "system.log: 'commit block [H' 的 db 与 total 字段",
+      "on_missing": "缺 commit block 行 → MISSING_EVIDENCE",
+      "fact_scope": "绝对阈值，不看出块间隔占比。若该轮出块间隔是它的数十倍（执行阶段占主导），则数据库不是根因，只作为背景耗时。",
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "提交阶段串行写状态库",
+        "与 put block 重复写同一批数据（写放大）",
+        "磁盘 IO 饱和"
+      ],
+      "recommendations": [
+        "合并/减少重复落盘路径",
+        "把提交阶段写操作与区块落盘解耦（需保证一致性）",
+        "监控磁盘队列深度与写放大系数"
+      ],
+      "verification_steps": [
+        "对齐 put block total 与 commit db 的时间窗口，确认是否重叠",
+        "判定阈值：commit_db_p50 < 40ms"
+      ],
+      "status": "TRIGGERED",
+      "metrics": {
+        "core.commit_db_p50_ms": 162.0,
+        "core.commit_total_p50_ms": 352.0
+      },
+      "missing": []
+    }
+  ],
+  "facts": [
+    {
+      "rule_id": "CS-001",
+      "classification": "CONFIRMED_FACT",
+      "severity": "critical",
+      "priority": 1,
+      "category": "consensus_delay",
+      "title": "Proposal 阶段耗时过长",
+      "bottleneck_type": "共识延迟",
+      "evidence_class": "SIMULATED",
+      "fact_scope": "Proposal 是共识轮内的阶段计时。当区块构造/交易执行在提案之前完成时，Proposal 阶段可能只是下游等待，不能据此把根因归给共识算法本身；需与 proposer vm、txpool 字段按高度对齐后再归因。",
+      "root_cause_hypotheses": [],
+      "metrics_used": {
+        "consensus.proposal_p50_ms": {
+          "value": 1470.0,
+          "unit": "ms",
+          "class": "SIMULATED",
+          "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:4"
+        }
+      },
+      "evidence_source": "system.log: 'consensus cost: {\"Height\":H,...}' 的 Proposal 字段（Go Duration 字符串，需正确解析）",
+      "probable_causes": [
+        "交易池取交易/区块构造慢，导致提案迟迟不能发出",
+        "主节点 CPU 饱和或磁盘慢",
+        "提案被反复重发（视图切换）"
+      ],
+      "recommendations": [
+        "先排除交易池与执行瓶颈（TP-*/EX-*），Proposal 阶段常是它们的下游",
+        "检查主节点资源使用（CPU/IO）与日志中的视图切换次数",
+        "核对 TBFT 超时参数与网络 RTT 是否匹配"
+      ],
+      "verification_steps": [
+        "按高度对齐 Proposal 与 txpool/proposer 字段，确认时间去向",
+        "在同一高度区间对比主节点切换前后",
+        "判定阈值：proposal_p50 < 500ms"
+      ],
+      "id": "FACT-01"
+    },
+    {
+      "rule_id": "CS-004",
+      "classification": "CONFIRMED_FACT",
+      "severity": "critical",
+      "priority": 1,
+      "category": "consensus_delay",
+      "title": "出块间隔过长",
+      "bottleneck_type": "共识延迟",
+      "evidence_class": "SIMULATED",
+      "fact_scope": "interval 是节点本地两次提交的墙钟差，含区块构造、执行、共识与落盘的全过程，不能直接归因于共识算法。间隔样本呈双峰（多数正常块 + 个别超长块）时 P50 落在两峰之间，必须同时看 max 与单块交易数。",
+      "root_cause_hypotheses": [],
+      "metrics_used": {
+        "core.commit_interval_p50_ms": {
+          "value": 7200.0,
+          "unit": "ms",
+          "class": "SIMULATED",
+          "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:8"
+        }
+      },
+      "evidence_source": "system.log: 'commit block [H' 的 interval 字段（节点两次提交间隔）",
+      "probable_causes": [
+        "共识超时参数过大或频繁视图切换",
+        "交易不足导致空块等待（需结合交易提交速率判断）",
+        "上游阶段（交易池/执行/存储）累计变慢"
+      ],
+      "recommendations": [
+        "先判断是『无交易等待』还是『有交易但慢』：对比 txpool total 与 interval",
+        "核对共识超时与出块间隔配置",
+        "排除下游执行/存储瓶颈"
+      ],
+      "verification_steps": [
+        "以固定交易发送速率重测 interval",
+        "统计视图切换次数与轮次分布（不要只看 round 0）",
+        "判定阈值：interval_p50 接近配置出块间隔（±20%）"
+      ],
+      "id": "FACT-02"
+    },
+    {
+      "rule_id": "CS-003",
+      "classification": "CONFIRMED_FACT",
+      "severity": "high",
+      "priority": 2,
+      "category": "consensus_delay",
+      "title": "共识 WAL 落盘耗时过高",
+      "bottleneck_type": "共识延迟",
+      "evidence_class": "SIMULATED",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "metrics_used": {
+        "consensus.wal_save_p50_ms": {
+          "value": 138.0,
+          "unit": "ms",
+          "class": "SIMULATED",
+          "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:5"
+        }
+      },
+      "evidence_source": "system.log: '(H/R/PRECOMMIT) consensus save wal' 的 total 字段",
+      "probable_causes": [
+        "WAL 所在磁盘 IOPS 不足或与其他写放大叠加",
+        "marshal 数据量大（区块/投票集合大）",
+        "fsync 策略过于保守"
+      ],
+      "recommendations": [
+        "把 WAL 放到独立低延迟磁盘，避免与状态库争用",
+        "检查 marshalData/marshalEntry 占比，必要时减少冗余字段",
+        "评估批量提交/异步刷盘策略（需保证崩溃一致性）"
+      ],
+      "verification_steps": [
+        "记录 wal total 与磁盘 await/util 的同期曲线",
+        "更换磁盘或目录后重测",
+        "判定阈值：wal_save_p50 < 30ms"
+      ],
+      "id": "FACT-03"
+    },
+    {
+      "rule_id": "ST-001",
+      "classification": "CONFIRMED_FACT",
+      "severity": "high",
+      "priority": 2,
+      "category": "state_database",
+      "title": "区块落盘（put block）耗时过高",
+      "bottleneck_type": "状态数据库性能问题",
+      "evidence_class": "SIMULATED",
+      "fact_scope": "该规则是绝对阈值，不看出块间隔。出块间隔远大于该值（例如执行阶段占主导）时，落盘耗时不是根因；必须与该轮 commit interval 对比后再排优先级。",
+      "root_cause_hypotheses": [],
+      "metrics_used": {
+        "storage.put_block_total_p50_ms": {
+          "value": 273.5,
+          "unit": "ms",
+          "class": "SIMULATED",
+          "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:7"
+        }
+      },
+      "evidence_source": "system.log: 'put block[H] quick' 或 'put block[H] common' 的 total 字段",
+      "probable_causes": [
+        "磁盘写带宽/IOPS 不足或写放大",
+        "批量写批次过大或过小",
+        "状态库与 WAL 共用磁盘"
+      ],
+      "recommendations": [
+        "将状态库放到独立 SSD/NVMe，避免与 WAL/日志争用",
+        "调整 writeBatch 批次大小与缓存",
+        "检查是否开启了不必要的同步刷盘"
+      ],
+      "verification_steps": [
+        "记录 put block total 与磁盘 await/util 同步曲线",
+        "更换磁盘或调整批次后重测",
+        "判定阈值：put_block_total_p50 < 60ms"
+      ],
+      "id": "FACT-04"
+    },
+    {
+      "rule_id": "ST-003",
+      "classification": "CONFIRMED_FACT",
+      "severity": "high",
+      "priority": 2,
+      "category": "state_database",
+      "title": "区块提交的数据库阶段耗时过高",
+      "bottleneck_type": "状态数据库性能问题",
+      "evidence_class": "SIMULATED",
+      "fact_scope": "绝对阈值，不看出块间隔占比。若该轮出块间隔是它的数十倍（执行阶段占主导），则数据库不是根因，只作为背景耗时。",
+      "root_cause_hypotheses": [],
+      "metrics_used": {
+        "core.commit_db_p50_ms": {
+          "value": 162.0,
+          "unit": "ms",
+          "class": "SIMULATED",
+          "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:8"
+        },
+        "core.commit_total_p50_ms": {
+          "value": 352.0,
+          "unit": "ms",
+          "class": "SIMULATED",
+          "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:8"
+        }
+      },
+      "evidence_source": "system.log: 'commit block [H' 的 db 与 total 字段",
+      "probable_causes": [
+        "提交阶段串行写状态库",
+        "与 put block 重复写同一批数据（写放大）",
+        "磁盘 IO 饱和"
+      ],
+      "recommendations": [
+        "合并/减少重复落盘路径",
+        "把提交阶段写操作与区块落盘解耦（需保证一致性）",
+        "监控磁盘队列深度与写放大系数"
+      ],
+      "verification_steps": [
+        "对齐 put block total 与 commit db 的时间窗口，确认是否重叠",
+        "判定阈值：commit_db_p50 < 40ms"
+      ],
+      "id": "FACT-05"
+    },
+    {
+      "rule_id": "NW-001",
+      "classification": "HYPOTHESIS",
+      "severity": "high",
+      "priority": 3,
+      "category": "network_communication",
+      "title": "多节点提交时间偏差过大（跨节点时钟口径）",
+      "bottleneck_type": "网络通信问题",
+      "evidence_class": "SIMULATED",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "metrics_used": {
+        "network.commit_skew_p50_ms": {
+          "value": 650.0,
+          "unit": "ms",
+          "class": "SIMULATED",
+          "evidence": "per-height commit-time span across 12 heights"
+        },
+        "network.nodes_observed": {
+          "value": 4.0,
+          "unit": "count",
+          "class": "SIMULATED",
+          "evidence": null
+        }
+      },
+      "evidence_source": "多节点 system.log 的 'commit block [H' 行首时间戳，同一高度 max-min",
+      "probable_causes": [
+        "节点间网络 RTT 高或丢包重传",
+        "节点时钟未做 NTP 同步（此时偏差不代表网络）",
+        "个别节点处理慢，提交滞后"
+      ],
+      "recommendations": [
+        "先确认所有节点 NTP 同步状态，再解释该指标",
+        "检查跨节点网络 RTT 与丢包率",
+        "定位滞后节点：保留每节点提交时间，不要只保留平均值"
+      ],
+      "verification_steps": [
+        "在同步时钟后重测 commit skew",
+        "对比 ping/共识消息 RTT 与 skew 的相关性",
+        "判定阈值：同步时钟后 skew_p50 < 100ms"
+      ],
+      "id": "FACT-06"
+    },
+    {
+      "rule_id": "TP-001",
+      "classification": "CONFIRMED_FACT",
+      "severity": "high",
+      "priority": 3,
+      "category": "txpool_congestion",
+      "title": "交易池取交易耗时占交易池总耗时主导",
+      "bottleneck_type": "交易池拥塞",
+      "evidence_class": "SIMULATED",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "metrics_used": {
+        "txpool.fetch_p50_ms": {
+          "value": 213.0,
+          "unit": "ms",
+          "class": "SIMULATED",
+          "evidence": "n=12; first=demos/scenario_b/logs/system.log.1:24"
+        },
+        "txpool.total_p50_ms": {
+          "value": 269.0,
+          "unit": "ms",
+          "class": "SIMULATED",
+          "evidence": "n=12; first=demos/scenario_b/logs/system.log.1:24"
+        },
+        "txpool.fetch_share": {
+          "value": 0.7918,
+          "unit": "ratio",
+          "class": "SIMULATED",
+          "evidence": "n=12; first=demos/scenario_b/logs/system.log.1:24"
+        }
+      },
+      "evidence_source": "system.log: 'FetchTxs, height:H'（txpool-normal）或 'FetchTxBatches, height:H'（txpool-batch）中的 fetch/total 字段",
+      "probable_causes": [
+        "交易池内可打包交易数量大，取交易时逐笔校验/排序/去重",
+        "pending 队列过长（pool_size 配置偏大或上游发送速率超过出块吞吐）",
+        "交易池与共识/区块构造在同一进程内争抢 CPU"
+      ],
+      "recommendations": [
+        "核对 txpool.pool_size 与 batch_max_size，按实测出块能力下调池上限或启用批量池（txpool-batch）",
+        "在客户端侧限流，避免瞬时灌入超过单块可执行交易数",
+        "为 txpool 单独观测 fetch/prune 比例，确认瓶颈在取交易而不是清理"
+      ],
+      "verification_steps": [
+        "固定并发与交易大小，重复采集同一高度区间的 FetchTxs fetch/total",
+        "对照实验：仅调整 pool_size 一个变量，比较 fetch_p50 与 block interval 变化",
+        "判定阈值：fetch_p50 下降 ≥30% 且 total_p50 下降 ≥15% 视为有效"
+      ],
+      "id": "FACT-07"
+    },
+    {
+      "rule_id": "EX-005",
+      "classification": "CONFIRMED_FACT",
+      "severity": "medium",
+      "priority": 3,
+      "category": "execution_bottleneck",
+      "title": "区块构造阶段 VM 执行占比过高",
+      "bottleneck_type": "交易执行瓶颈",
+      "evidence_class": "SIMULATED",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "metrics_used": {
+        "core.proposer_vm_p50_ms": {
+          "value": 516.0,
+          "unit": "ms",
+          "class": "SIMULATED",
+          "evidence": "n=12; first=demos/scenario_b/logs/system.log.1:25"
+        },
+        "core.proposer_total_p50_ms": {
+          "value": 836.0,
+          "unit": "ms",
+          "class": "SIMULATED",
+          "evidence": "n=12; first=demos/scenario_b/logs/system.log.1:25"
+        }
+      },
+      "evidence_source": "system.log: 'proposer success [H]' 的 vm 与 total 字段（core proposer 计时）",
+      "probable_causes": [
+        "区块内交易执行串行，单笔执行耗时叠加",
+        "合约方法复杂度高或实例冷启动"
+      ],
+      "recommendations": [
+        "优先优化执行耗时最高的合约方法（见 EX-001/EX-002）",
+        "评估提高并行执行度或缩短单块交易数"
+      ],
+      "verification_steps": [
+        "固定交易集合，比较优化合约前后的 proposer vm 字段",
+        "判定阈值：vm/total 占比下降 ≥10 个百分点"
+      ],
+      "id": "FACT-08"
+    },
+    {
+      "rule_id": "ST-002",
+      "classification": "CONFIRMED_FACT",
+      "severity": "medium",
+      "priority": 3,
+      "category": "state_database",
+      "title": "落盘时间里 KVDB 写入占主导",
+      "bottleneck_type": "状态数据库性能问题",
+      "evidence_class": "SIMULATED",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "metrics_used": {
+        "storage.put_block_writekvdb_p50_ms": {
+          "value": 217.5,
+          "unit": "ms",
+          "class": "SIMULATED",
+          "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:7"
+        },
+        "storage.put_block_total_p50_ms": {
+          "value": 273.5,
+          "unit": "ms",
+          "class": "SIMULATED",
+          "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:7"
+        },
+        "storage.put_block_writekvdb_share": {
+          "value": 0.7952,
+          "unit": "ratio",
+          "class": "SIMULATED",
+          "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:7"
+        }
+      },
+      "evidence_source": "system.log: 'put block[H] common' 的 writeKvDB/total 字段（quick 模式对应 writeBatchChan）",
+      "probable_causes": [
+        "状态库写入路径成为唯一瓶颈（marshal/缓存不慢）",
+        "键值分布导致写放大或 compaction 峰值"
+      ],
+      "recommendations": [
+        "调整 LevelDB/RocksDB 写缓冲与 compaction 参数",
+        "评估批量写与 WAL 分离",
+        "减少单块状态写入量（合约状态设计优化）"
+      ],
+      "verification_steps": [
+        "对照 quick/common 两种落盘模式的占时结构",
+        "判定阈值：writeKvDB 占比 < 40%"
+      ],
+      "id": "FACT-09"
+    },
+    {
+      "rule_id": "NW-002",
+      "classification": "HYPOTHESIS",
+      "severity": "medium",
+      "priority": 4,
+      "category": "network_communication",
+      "title": "出块间隔抖动过大（仅抖动信号，不单独作为网络证据）",
+      "bottleneck_type": "网络通信问题",
+      "evidence_class": "SIMULATED",
+      "fact_scope": "抖动本身不是网络证据：执行长尾、GC、交易到达不均都会造成 interval 方差。当 EX-006/EX-007 触发时不得把抖动归因为网络；只有配合 RTT/丢包/时钟同步证据才能升级。样本少于 5 个时 CV 不可解释，规则降级为 MISSING_EVIDENCE。",
+      "root_cause_hypotheses": [],
+      "metrics_used": {
+        "network.block_interval_cv": {
+          "value": 0.547,
+          "unit": "ratio",
+          "class": "SIMULATED",
+          "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:8"
+        },
+        "network.block_interval_samples": {
+          "value": 48.0,
+          "unit": "count",
+          "class": "SIMULATED",
+          "evidence": null
+        },
+        "core.commit_interval_p50_ms": {
+          "value": 7200.0,
+          "unit": "ms",
+          "class": "SIMULATED",
+          "evidence": "n=48; first=demos/scenario_b/logs/system.log.1:8"
+        }
+      },
+      "evidence_source": "system.log: 'commit block [H' 的 interval 字段序列（P50 与变异系数）",
+      "probable_causes": [
+        "单块执行长尾拉长个别出块间隔（先看 EX-006/EX-007）",
+        "GC 或磁盘抖动",
+        "交易到达不均匀（突发流量）",
+        "网络抖动导致投票/提案偶发超时（需 RTT/丢包证据）"
+      ],
+      "recommendations": [
+        "同时观察 CPU/GC 与网络指标，区分抖动来源",
+        "限制突发流量，使用恒定发送速率复测"
+      ],
+      "verification_steps": [
+        "恒定速率压测（隔离环境）对比 CV",
+        "判定阈值：interval CV < 0.3"
+      ],
+      "id": "FACT-10"
+    },
+    {
+      "rule_id": "TP-002",
+      "classification": "CONFIRMED_FACT",
+      "severity": "medium",
+      "priority": 4,
+      "category": "txpool_congestion",
+      "title": "交易池单块取交易绝对耗时过高",
+      "bottleneck_type": "交易池拥塞",
+      "evidence_class": "SIMULATED",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "metrics_used": {
+        "txpool.total_p50_ms": {
+          "value": 269.0,
+          "unit": "ms",
+          "class": "SIMULATED",
+          "evidence": "n=12; first=demos/scenario_b/logs/system.log.1:24"
+        }
+      },
+      "evidence_source": "system.log: 'FetchTxs, height:H' 的 total 字段（链自身计时）",
+      "probable_causes": [
+        "单块打包交易数过多或交易体积过大",
+        "交易池索引/去重结构在大量 pending 交易下退化",
+        "磁盘或 CPU 资源竞争"
+      ],
+      "recommendations": [
+        "降低单块打包上限（block tx capacity）并观察 total 是否随之下跌",
+        "检查交易大小分布，限制超大 payload 交易",
+        "为交易池进程设置 CPU 亲和与内存上限，排除资源争抢"
+      ],
+      "verification_steps": [
+        "阶梯式改变 block tx capacity（如 500/1000/2000），记录 txpool.total_p50",
+        "同时记录 CPU 使用率，确认 total 与 CPU 同步变化",
+        "判定阈值：total_p50 回到 100ms 以下视为缓解"
+      ],
+      "id": "FACT-11"
+    }
+  ],
+  "risks": [
+    {
+      "fact": "FACT-01",
+      "risk": "缩短共识超时可能增加视图切换与空块",
+      "mitigation": "在隔离环境按阶梯调整超时，观察轮次分布与出块稳定性"
+    },
+    {
+      "fact": "FACT-01",
+      "risk": "WAL/异步刷盘策略变更可能影响崩溃一致性",
+      "mitigation": "仅在确认一致性语义后调整，并保留原盘上证据"
+    },
+    {
+      "fact": "FACT-02",
+      "risk": "缩短共识超时可能增加视图切换与空块",
+      "mitigation": "在隔离环境按阶梯调整超时，观察轮次分布与出块稳定性"
+    },
+    {
+      "fact": "FACT-02",
+      "risk": "WAL/异步刷盘策略变更可能影响崩溃一致性",
+      "mitigation": "仅在确认一致性语义后调整，并保留原盘上证据"
+    },
+    {
+      "fact": "FACT-03",
+      "risk": "缩短共识超时可能增加视图切换与空块",
+      "mitigation": "在隔离环境按阶梯调整超时，观察轮次分布与出块稳定性"
+    },
+    {
+      "fact": "FACT-03",
+      "risk": "WAL/异步刷盘策略变更可能影响崩溃一致性",
+      "mitigation": "仅在确认一致性语义后调整，并保留原盘上证据"
+    },
+    {
+      "fact": "FACT-04",
+      "risk": "调整 LevelDB/RocksDB 写缓冲或批次会改变写放大与恢复时间",
+      "mitigation": "一次只改一个参数，保留原库与压测数据，按第 7 节复测"
+    },
+    {
+      "fact": "FACT-04",
+      "risk": "更换磁盘/目录涉及运维窗口与数据迁移",
+      "mitigation": "先在从节点验证，确认快照与恢复流程"
+    },
+    {
+      "fact": "FACT-05",
+      "risk": "调整 LevelDB/RocksDB 写缓冲或批次会改变写放大与恢复时间",
+      "mitigation": "一次只改一个参数，保留原库与压测数据，按第 7 节复测"
+    },
+    {
+      "fact": "FACT-05",
+      "risk": "更换磁盘/目录涉及运维窗口与数据迁移",
+      "mitigation": "先在从节点验证，确认快照与恢复流程"
+    },
+    {
+      "fact": "FACT-06",
+      "risk": "跨节点时间戳结论依赖时钟同步，误判会把时钟偏差当成网络问题",
+      "mitigation": "先验证 NTP 同步状态，再解释 commit skew；未验证时只作为假设"
+    },
+    {
+      "fact": "FACT-06",
+      "risk": "网络参数调优可能影响其他业务流量",
+      "mitigation": "在隔离网络验证，记录丢包/RTT 基线"
+    },
+    {
+      "fact": "FACT-07",
+      "risk": "下调 pool_size / 单块交易数会降低峰值吞吐，可能加剧丢弃或延迟上链",
+      "mitigation": "保留原配置与采集数据；灰度单节点调整，观察 pending 深度与丢弃率后回滚或推广"
+    },
+    {
+      "fact": "FACT-07",
+      "risk": "客户端限流可能被业务方视为吞吐下降",
+      "mitigation": "限流阈值以实测出块能力为依据，并在报告中写明依据"
+    },
+    {
+      "fact": "FACT-08",
+      "risk": "合约算法改写可能改变计算结果或状态布局",
+      "mitigation": "优化前后必须保持 correctness.ok=true、gas/结果一致，并用同一输入回归"
+    },
+    {
+      "fact": "FACT-08",
+      "risk": "把两个阶段的 P50 比值误读为交易总耗时占比，会高估实例创建优化的收益",
+      "mitigation": "报告中明确标注比值口径；收益以端到端与多阶段复测为准，不以单一比值定容"
+    },
+    {
+      "fact": "FACT-08",
+      "risk": "实例池复用可能引入状态串扰",
+      "mitigation": "复用不作为默认方案；仅在证明状态隔离与结果一致后作为对照实验"
+    },
+    {
+      "fact": "FACT-09",
+      "risk": "调整 LevelDB/RocksDB 写缓冲或批次会改变写放大与恢复时间",
+      "mitigation": "一次只改一个参数，保留原库与压测数据，按第 7 节复测"
+    },
+    {
+      "fact": "FACT-09",
+      "risk": "更换磁盘/目录涉及运维窗口与数据迁移",
+      "mitigation": "先在从节点验证，确认快照与恢复流程"
+    },
+    {
+      "fact": "FACT-10",
+      "risk": "跨节点时间戳结论依赖时钟同步，误判会把时钟偏差当成网络问题",
+      "mitigation": "先验证 NTP 同步状态，再解释 commit skew；未验证时只作为假设"
+    },
+    {
+      "fact": "FACT-10",
+      "risk": "网络参数调优可能影响其他业务流量",
+      "mitigation": "在隔离网络验证，记录丢包/RTT 基线"
+    },
+    {
+      "fact": "FACT-11",
+      "risk": "下调 pool_size / 单块交易数会降低峰值吞吐，可能加剧丢弃或延迟上链",
+      "mitigation": "保留原配置与采集数据；灰度单节点调整，观察 pending 深度与丢弃率后回滚或推广"
+    },
+    {
+      "fact": "FACT-11",
+      "risk": "客户端限流可能被业务方视为吞吐下降",
+      "mitigation": "限流阈值以实测出块能力为依据，并在报告中写明依据"
+    }
+  ],
+  "missing_evidence": [
+    {
+      "rule_id": "TP-004",
+      "title": "单块交易数接近配置上限（打包受限而非取交易慢）",
+      "missing": [
+        "block.txs_max",
+        "config.block_tx_capacity"
+      ],
+      "on_missing": "缺 put block 的 txs 字段或 bc1.yml 容量 → MISSING_EVIDENCE",
+      "how_to_collect": "采集 system.log（INFO 级 txpool/core/consensus/storage）"
+    },
+    {
+      "rule_id": "EX-001",
+      "title": "合约方法单次执行（CallMethod）绝对耗时过高",
+      "missing": [
+        "vm.call_method_p50_ms"
+      ],
+      "on_missing": "未做动态测量或方法不被支持 → MISSING_EVIDENCE（不得用静态指令数代替）",
+      "how_to_collect": "运行 analyze.py --mode runtime（当前动态测量仅支持 bigNumCal；其它合约方法返回 UNSUPPORTED，不得用静态指令数代替）"
+    },
+    {
+      "rule_id": "EX-002",
+      "title": "执行时间主要消耗在合约业务体（guest business）",
+      "missing": [
+        "vm.guest_business_share",
+        "vm.guest_business_p50_ms"
+      ],
+      "on_missing": "未做动态测量 → MISSING_EVIDENCE",
+      "how_to_collect": "运行 analyze.py --mode runtime（当前动态测量仅支持 bigNumCal；其它合约方法返回 UNSUPPORTED，不得用静态指令数代替）"
+    },
+    {
+      "rule_id": "EX-003",
+      "title": "Fresh VM 实例创建/初始化成本与单次调用耗时处于同一量级",
+      "missing": [
+        "vm.instance_to_call_p50_ratio",
+        "vm.new_instance_total_p50_ms"
+      ],
+      "on_missing": "未做动态测量 → MISSING_EVIDENCE",
+      "how_to_collect": "运行 analyze.py --mode runtime（当前动态测量仅支持 bigNumCal；其它合约方法返回 UNSUPPORTED，不得用静态指令数代替）"
+    },
+    {
+      "rule_id": "EX-004",
+      "title": "插桩成本在测量区间中占比过高，动态结论受限",
+      "missing": [
+        "vm.trace_overhead_floor_ratio",
+        "vm.instrumentation_reference_ms"
+      ],
+      "on_missing": "缺少插桩参考值 → MISSING_EVIDENCE",
+      "how_to_collect": "运行 analyze.py --mode runtime（当前动态测量仅支持 bigNumCal；其它合约方法返回 UNSUPPORTED，不得用静态指令数代替）"
+    },
+    {
+      "rule_id": "EX-006",
+      "title": "链内单笔合约调用执行耗时（executionTime）过高或存在超长尾",
+      "missing": [
+        "vm.tx_exec_p95_ms",
+        "vm.tx_exec_max_ms"
+      ],
+      "on_missing": "缺少 WASMER 的 invoke vm 行 → MISSING_EVIDENCE；不得用静态指令数或区块平均耗时替代",
+      "how_to_collect": "运行 analyze.py --mode runtime（当前动态测量仅支持 bigNumCal；其它合约方法返回 UNSUPPORTED，不得用静态指令数代替）"
+    },
+    {
+      "rule_id": "EX-008",
+      "title": "存在超长（≥60s）合约调用，疑似等待/阻塞而非计算",
+      "missing": [
+        "vm.tx_exec_over_60s",
+        "vm.tx_exec_over_60s_ratio"
+      ],
+      "on_missing": "缺 WASMER invoke 行 → MISSING_EVIDENCE",
+      "how_to_collect": "运行 analyze.py --mode runtime（当前动态测量仅支持 bigNumCal；其它合约方法返回 UNSUPPORTED，不得用静态指令数代替）"
+    },
+    {
+      "rule_id": "CS-005",
+      "title": "出块间隔远超配置的出块间隔",
+      "missing": [
+        "config.block_interval_ms"
+      ],
+      "on_missing": "缺 commit interval 或 bc1.yml block_interval → MISSING_EVIDENCE",
+      "how_to_collect": "采集 system.log（INFO 级 txpool/core/consensus/storage）"
+    },
+    {
+      "rule_id": "CS-006",
+      "title": "出现超时重提轮（round > 0）",
+      "missing": [
+        "consensus.timeout_round_pairs",
+        "consensus.round_pairs"
+      ],
+      "on_missing": "缺 consensus cost 行 → MISSING_EVIDENCE（不得用 0 代替「没有超时」）",
+      "how_to_collect": "采集 system.log（INFO 级 txpool/core/consensus/storage）"
+    }
+  ],
+  "warnings": [
+    "检测到 TBFT 多轮次 [0, 1]（超时重提 (height,node) 对=0）：consensus 阶段 P50 混合了正常轮与超时重提轮，不能当作单轮延迟基线。"
+  ],
+  "limitations": [
+    "静态指令数不得换算为动态 CPU 耗时。",
+    "动态 VM 阶段耗时（若提供 analysis.json）为 TRACE_INSTRUMENTED_NOT_BASELINE，不是无扰动基线。",
+    "链内 'vm' / 'executionTime' 字段包含等待 VM 实例或排队的时间，不等于 guest 合约 CPU 时间。",
+    "跨节点提交时间差不是网络传输延迟；未验证 NTP 时只能作为假设。",
+    "日志静默窗口只说明该时段没有任何节点写日志，既可能是进程卡住，也可能是等提案者；跨越静默窗口的链侧计时（vm/executionTime/interval）不能用于估算合约 CPU 成本。",
+    "样本数（n）已在指标中给出；n<5 时 P50/P95 只能描述这几个样本，不能当作典型值，由两个簇插值出的 P50 尤其不能代表常态。",
+    "日志字段为链自身计时，单位按 Go Duration 或 ms 解析，未做二次时间戳推算。",
+    "本报告使用模拟数据（SIMULATED），不得作为真实网络结论。"
+  ],
+  "reproduce_commands": [
+    "python skills/chainmaker-performance-doctor/scripts/diagnose.py --logs demos/scenario_b/logs --config demos/scenario_b/config/chainmaker.yml --simulated --output reports/phase3/demo_b"
+  ],
+  "config": {
+    "path": "<POC_ROOT>\\demos\\scenario_b\\config\\chainmaker.yml",
+    "chain_path": null,
+    "values": {
+      "config.txpool_batch_max_size": 1000,
+      "config.storage_provider": "leveldb"
+    },
+    "raw_keys": {
+      "consensus[0].consensus_type": "TBFT",
+      "txpool.pool_size": 20000,
+      "txpool.batch_max_size": 1000,
+      "txpool.max_tx_count": 10000,
+      "storage.provider": "leveldb",
+      "storage.store_path": "/data/chain1",
+      "storage.db_prefix": "chain1"
+    },
+    "errors": []
+  }
+}

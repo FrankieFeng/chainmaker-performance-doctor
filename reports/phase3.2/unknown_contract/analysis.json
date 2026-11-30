@@ -1,0 +1,128 @@
+{
+  "schema": "cm-doctor/analysis-v1",
+  "generated_at": "2026-11-27T16:36:27",
+  "label": "bigInput-go (CVW testdata) 静态分析",
+  "simulated": false,
+  "subject": {
+    "wasm": "<POC_ROOT>/data/bigInput-go-cvw.wasm",
+    "sha256": "61a6142dbac50b3b10afdb4d16fb40217b9acbb4d02567aa5fc441eafad8ed65",
+    "size_bytes": 4214152,
+    "method": null,
+    "mode": "static",
+    "contract_name": null
+  },
+  "environment": {
+    "analysis_host": {
+      "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+      "python": "3.12.3"
+    },
+    "tool_versions": {
+      "wasm-validate": "1.0.34",
+      "wasm-stats": "1.0.34",
+      "wasm-objdump": "1.0.34",
+      "twiggy": "twiggy-opt 0.8.0"
+    },
+    "vm_module": null,
+    "libwasmer": null,
+    "go_version": null,
+    "trace_mode": null,
+    "trace_perturbation": null,
+    "instrumentation_reference_ms": null
+  },
+  "evidence": {
+    "EV-WASM-IDENTITY": {
+      "class": "STATIC",
+      "description": "Input WASM identity (sha256/size) - the only identity this report is valid for",
+      "value": {
+        "sha256": "61a6142dbac50b3b10afdb4d16fb40217b9acbb4d02567aa5fc441eafad8ed65",
+        "size_bytes": 4214152
+      },
+      "source": "profile.json:contract"
+    },
+    "EV-TOOL-VERSIONS": {
+      "class": "STATIC",
+      "description": "Tool and VM versions used for this evidence",
+      "value": {
+        "wasm-validate": "1.0.34",
+        "wasm-stats": "1.0.34",
+        "wasm-objdump": "1.0.34",
+        "twiggy": "twiggy-opt 0.8.0"
+      },
+      "source": "profile.json:tool_versions"
+    },
+    "EV-STATIC-OPCODES": {
+      "class": "STATIC",
+      "description": "Module-wide static opcode occurrences (wasm-stats; not dynamic)",
+      "value": 1398305,
+      "source": "profile.json:static"
+    }
+  },
+  "static": {
+    "class": "STATIC",
+    "total_static_opcodes": 1398305,
+    "defined_functions": 2615,
+    "code_section_bytes": 2706836,
+    "go_runtime_stdlib_bytes_estimate": 1802471,
+    "contract_user_bytes_estimate": 904365,
+    "reconciliation_ok": true,
+    "note": "Static occurrence counts / byte sizes. NOT execution counts and NOT time."
+  },
+  "method_static": null,
+  "dynamic": {
+    "status": "SKIPPED",
+    "reason": "--mode static (no dynamic run requested)",
+    "method": null,
+    "trace_mode": null,
+    "sample_accounting": null,
+    "correctness": null,
+    "stages": {},
+    "perturbation": null,
+    "instrumentation_reference_ms": null,
+    "internal_consistency": null,
+    "supported_methods": null,
+    "timeline_available": false
+  },
+  "metrics": {
+    "static.total_opcodes": {
+      "value": 1398305,
+      "unit": "count",
+      "class": "STATIC",
+      "evidence": "EV-STATIC-OPCODES",
+      "derivation": null
+    },
+    "static.code_section_bytes": {
+      "value": 2706836,
+      "unit": "bytes",
+      "class": "STATIC",
+      "evidence": "EV-STATIC-OPCODES",
+      "derivation": null
+    },
+    "static.user_code_bytes_estimate": {
+      "value": 904365,
+      "unit": "bytes",
+      "class": "STATIC",
+      "evidence": "EV-STATIC-OPCODES",
+      "derivation": "name-prefix heuristic (Go runtime/stdlib vs contract user code)"
+    }
+  },
+  "unsupported": [
+    "Per-function dynamic CPU hotspots (no perf / Wasmer jitdump in this build).",
+    "Host->Guest function-level call stacks.",
+    "Unperturbed (trace-free) stage baseline: the read-only trace helper hashes the full linear memory at every marker and cannot be switched off without modifying the Go diagnostic code."
+  ],
+  "warnings": [],
+  "source_artifacts": {
+    "profile": "<POC_ROOT>/reports/phase3.2/unknown_contract/raw_analysis/profile.json",
+    "opcode_distribution": "<POC_ROOT>/reports/phase3.2/unknown_contract/raw_analysis/opcode_distribution.json",
+    "function_inventory": "<POC_ROOT>/reports/phase3.2/unknown_contract/raw_analysis/function_inventory.json",
+    "wasm_size_report": "<POC_ROOT>/reports/phase3.2/unknown_contract/raw_analysis/wasm_size_report.json",
+    "summary": "<POC_ROOT>/reports/phase3.2/unknown_contract/raw_analysis/summary.md"
+  },
+  "notes": [
+    "Static opcode counts are NOT dynamic execution counts and are never converted into CPU time.",
+    "`vm.instance_to_call_p50_ratio` divides two stage P50s. It is not a share of end-to-end transaction time.",
+    "All VM stage timings are TRACE_INSTRUMENTED_NOT_BASELINE: they support stage-cost observation only, not an unperturbed bottleneck verdict.",
+    "Natural-language explanations must cite evidence IDs; numbers must come from `metrics`/`evidence` only."
+  ],
+  "native_proxy_note": "Native Go benchmarks (poc-go-bench) are algorithm-cost proxies, NOT in-WASM runtime performance."
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "cm-profiler/profile-v1",
+  "generated_at": "2026-11-27T16:36:26",
+  "contract": {
+    "wasm": "<POC_ROOT>/data/bigInput-go-cvw.wasm",
+    "sha256": "61a6142dbac50b3b10afdb4d16fb40217b9acbb4d02567aa5fc441eafad8ed65",
+    "size_bytes": 4214152
+  },
+  "method": null,
+  "mode": "static",
+  "evidence_classes": {
+    "static_opcodes": {
+      "_source": "STATIC",
+      "total_static_opcodes": 1398305,
+      "distinct_opcodes": 113,
+      "reconciliation_ok": true,
+      "meaning": "Static occurrence counts in the binary; NOT execution counts."
+    },
+    "static_function_size": {
+      "_source": "STATIC",
+      "defined_functions": 2615,
+      "code_section_bytes": 2706836,
+      "go_runtime_stdlib_bytes_estimate": 1802471,
+      "contract_user_bytes_estimate": 904365,
+      "meaning": "Byte sizes of code/functions; NOT time."
+    },
+    "measured_vm_stages": {
+      "status": "SKIPPED",
+      "method": null,
+      "samples": null,
+      "requested_samples": null,
+      "sample_accounting": null,
+      "trace_mode": null,
+      "perturbation": null,
+      "stages": {},
+      "note": "--mode static (no dynamic run requested)"
+    },
+    "native_go_proxy": {
+      "status": "UNSUPPORTED",
+      "reason": "benchmark log not found: None"
+    },
+    "function_level_dynamic_hotspots": {
+      "_source": "UNSUPPORTED",
+      "status": "UNSUPPORTED",
+      "reason": "No perf/Wasmer jitdump or per-function counters in this build; function-level dynamic CPU attribution cannot be produced without instrumenting or recompiling the VM."
+    }
+  },
+  "static": {
+    "_source": "STATIC",
+    "total_static_opcodes": 1398305,
+    "distinct_opcodes": 113,
+    "defined_functions": 2615,
+    "code_section_bytes": 2706836,
+    "go_runtime_stdlib_bytes_estimate": 1802471,
+    "contract_user_bytes_estimate": 904365,
+    "reconciliation_ok": true,
+    "note": "Static occurrence counts & byte sizes. NOT runtime timings."
+  },
+  "dynamic": {
+    "status": "SKIPPED",
+    "reason": "--mode static (no dynamic run requested)"
+  },
+  "sample_accounting": null,
+  "measurement_perturbation": null,
+  "instrumentation_overhead_reference_ms": null,
+  "native_proxy_note": "Native Go benchmarks (poc-go-bench) are algorithm-cost proxies, NOT in-WASM runtime performance.",
+  "unsupported": [
+    "Per-function dynamic CPU hotspots (no perf / Wasmer jitdump in this build).",
+    "Host->Guest function-level call stacks.",
+    "Unperturbed (trace-free) stage baseline: the read-only trace helper hashes the full linear memory at every marker and cannot be switched off without modifying the Go diagnostic code."
+  ],
+  "tool_versions": {
+    "wasm-validate": "1.0.34",
+    "wasm-stats": "1.0.34",
+    "wasm-objdump": "1.0.34",
+    "twiggy": "twiggy-opt 0.8.0"
+  }
+}

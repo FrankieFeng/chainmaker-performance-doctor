@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>ChainMaker Performance Doctor</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+<div class="frame masthead">
+  <div><h1>ChainMaker Performance Doctor</h1><p id="subject"></p></div>
+  <label>证据批次 <select id="dataset"></select></label>
+</div>
+<nav class="frame" aria-label="报告章节">
+<a href="#overview">性能总览</a><a href="#nodes">节点对比</a><a href="#stages">系统阶段</a>
+<a href="#vm">VM 生命周期</a><a href="#wasm">WASM</a><a href="#diagnosis">AI 诊断</a>
+</nav>
+</header>
+<main class="frame">
+<div id="warnings"></div>
+<section id="overview">
+<h2>性能总览</h2><div id="kpis" class="kpis"></div><p id="latency-scope" class="muted"></p>
+<div id="latency-chart" class="chart compact"></div>
+<details><summary>分析环境与数据来源</summary><dl id="environment"></dl></details>
+<details id="tx-details"><summary>交易明细</summary><div id="transactions"></div></details>
+</section>
+<section id="nodes">
+<h2>多节点对比</h2>
+<label>指标 <select id="node-metric"></select></label>
+<p class="muted">节点日志阶段计时。VM 单笔执行含实例等待，样本可含提案及重放。样本少于 5 时，分位数仅描述当前样本。</p>
+<div id="node-chart" class="chart compact"></div><div id="node-table"></div>
+</section>
+<section id="stages">
+<h2>系统阶段分析</h2>
+<label>阶段 <select id="stage-set"></select></label>
+<p class="muted">以全批次日志字段汇总。计时可重叠，且各字段的样本数可能不同。</p>
+<div id="stage-chart" class="chart"></div><div id="stage-table"></div>
+</section>
+<section id="vm">
+<h2>VM 生命周期</h2>
+<p id="vm-scope" class="muted"></p><div id="vm-chart" class="chart compact"></div><div id="vm-table"></div>
+<div id="timeline">
+<h3>实例事件时间线</h3><label>实例 <select id="instance"></select></label><p class="muted" id="timeline-note"></p>
+<div id="event-chart" class="chart compact"></div>
+</div>
+</section>
+<section id="wasm">
+<h2>WASM 静态分析</h2><p class="muted">STATIC · 指令为模块内静态出现次数，函数体积含函数体字节。动态函数热点缺少证据。</p>
+<div class="wasm-grid">
+<div><h3>指令分布</h3><div id="opcode-chart" class="chart"></div><p id="opcode-empty" class="missing"></p></div>
+<div><h3>函数体积 Treemap</h3><div id="tree-chart" class="chart"></div><p id="tree-empty" class="missing"></p></div>
+</div>
+<h3>函数体积排行</h3>
+<label>函数搜索 <input id="search" type="search" placeholder="名称、导出名或函数索引"></label>
+<p id="search-note" class="muted" aria-live="polite"></p><div id="functions"></div>
+</section>
+<section id="diagnosis">
+<h2>AI 诊断</h2><p class="muted">基于现有规则引擎的证据、根因假设和验证方案。</p>
+<label>诊断类别 <select id="category"></select></label>
+<div id="facts"></div>
+<details><summary id="missing-title">缺失证据</summary><div id="missing"></div></details>
+<details><summary>测量口径与局限</summary><div id="limitations"></div></details>
+</section>
+</main>
+<noscript>请启用浏览器 JavaScript 以查看本地交互报告。</noscript>
+<!-- @@NOTICE@@ -->
+<script id="report-data" type="application/json">@@DATA@@</script>
+<script>@@CHARTS@@</script>
+<script>@@APP@@</script>
+</body>
+</html>

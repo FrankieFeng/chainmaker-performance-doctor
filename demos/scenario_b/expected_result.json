@@ -1,0 +1,53 @@
+{
+  "scenario": "B",
+  "title": "多节点共识/执行瓶颈的日志分析与规则诊断",
+  "data_nature": "SIMULATED",
+  "warning": "logs/ 下所有 system.log.N 由 generate_simulated_logs.py 确定性生成，模仿 ChainMaker v2.3.5 TBFT 日志字段；不是任何真实网络的采集结果，禁止用于真实容量结论。",
+  "command": "python demos/scenario_b/run.py",
+  "inputs": {
+    "logs": "demos/scenario_b/logs/system.log.1..4",
+    "config": "demos/scenario_b/config/chainmaker.yml",
+    "heights": "101-112",
+    "nodes": 4
+  },
+  "expected": {
+    "triggered_rules": [
+      "TP-001",
+      "TP-002",
+      "EX-005",
+      "CS-001",
+      "CS-003",
+      "CS-004",
+      "NW-001",
+      "NW-002",
+      "ST-001",
+      "ST-002",
+      "ST-003"
+    ],
+    "missing_evidence_rules": ["CS-005", "CS-006", "EX-001", "EX-002", "EX-003",
+                               "EX-004", "EX-006", "EX-008", "TP-004"],
+    "not_triggered_rules": ["TP-003", "CS-002", "NW-003"],
+    "hypothesis_rules": ["NW-001"],
+    "facts_count": 11,
+    "report_sections": 8
+  },
+  "observed": {
+    "date": "2026-11-27",
+    "metrics": {
+      "txpool.fetch_p50_ms": 213,
+      "txpool.total_p50_ms": 269,
+      "txpool.fetch_share": 0.7918,
+      "core.proposer_vm_p50_ms": 516,
+      "core.proposer_total_p50_ms": 836,
+      "consensus.proposal_p50_ms": 1470,
+      "consensus.wal_save_p50_ms": 138,
+      "core.commit_interval_p50_ms": 7200,
+      "network.block_interval_cv": 0.547,
+      "network.commit_skew_p50_ms": 650,
+      "storage.put_block_total_p50_ms": 273.5,
+      "storage.put_block_writekvdb_share": 0.7952,
+      "core.commit_db_p50_ms": 162
+    },
+    "note": "生成器是确定性的；除浮点/排序细节外，重复运行应得到相同触发集合与相同指标。"
+  }
+}

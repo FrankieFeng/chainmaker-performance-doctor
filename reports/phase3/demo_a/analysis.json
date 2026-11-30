@@ -1,0 +1,567 @@
+{
+  "schema": "cm-doctor/analysis-v1",
+  "generated_at": "2026-11-27T12:37:50",
+  "label": "compute-go-cvw.wasm",
+  "simulated": false,
+  "subject": {
+    "wasm": "<POC_ROOT>\\data\\compute-go-cvw.wasm",
+    "sha256": "e8b1fe3648b9f731f90352aff1796195f9f1efd1c4043bafec966fac53952507",
+    "size_bytes": 4628317,
+    "method": "bigNumCal",
+    "mode": "runtime",
+    "contract_name": "lifecycle_compute_1.0.0"
+  },
+  "environment": {
+    "analysis_host": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.13.15"
+    },
+    "tool_versions": {
+      "wasm-validate": "1.0.34",
+      "wasm-stats": "1.0.34",
+      "wasm-objdump": "1.0.34",
+      "twiggy": "twiggy-opt 0.8.0"
+    },
+    "vm_module": "chainmaker.org/chainmaker/vm-wasmer/v2 @ v2.4.0",
+    "libwasmer": {
+      "path": "<LOCAL_HOME>/mygitprojects/.worktrees/chainmaker-baseline-v1/build/release/chainmaker-v2.4.0_alpha-wx-org1.chainmaker.org/lib/libwasmer.so",
+      "size_bytes": 33508464,
+      "sha256": "dcdfa7164c58856f6e0c01597fd52c9a4c5f7da772751e3a874f7333612c3db9"
+    },
+    "go_version": "go version go1.25.0 linux/amd64",
+    "trace_mode": "audit",
+    "trace_perturbation": {
+      "classification": "TRACE_INSTRUMENTED_NOT_BASELINE",
+      "enabled": true,
+      "description": "instance_lifecycle_trace.go computes SHA-256 over the entire linear memory on every marker and prints JSON to stdout under a mutex. Timestamps are taken before that work, so every measured interval includes at least one full-memory SHA-256 plus JSON/stdout cost.",
+      "memory_bytes_hashed_per_marker": 3211264,
+      "unperturbed_baseline": "UNSUPPORTED: disabling the per-marker memory hash requires modifying the Go trace helper, which is outside the read-only adapter scope."
+    },
+    "instrumentation_reference_ms": 2.1
+  },
+  "evidence": {
+    "EV-WASM-IDENTITY": {
+      "class": "STATIC",
+      "description": "Input WASM identity (sha256/size) - the only identity this report is valid for",
+      "value": {
+        "sha256": "e8b1fe3648b9f731f90352aff1796195f9f1efd1c4043bafec966fac53952507",
+        "size_bytes": 4628317
+      },
+      "source": "profile.json:contract"
+    },
+    "EV-TOOL-VERSIONS": {
+      "class": "STATIC",
+      "description": "Tool and VM versions used for this evidence",
+      "value": {
+        "wasm-validate": "1.0.34",
+        "wasm-stats": "1.0.34",
+        "wasm-objdump": "1.0.34",
+        "twiggy": "twiggy-opt 0.8.0"
+      },
+      "source": "profile.json:tool_versions"
+    },
+    "EV-VM-ENVIRONMENT": {
+      "class": "MEASURED",
+      "description": "VM module, harness and libwasmer provenance",
+      "value": {
+        "vm_module": "chainmaker.org/chainmaker/vm-wasmer/v2 @ v2.4.0",
+        "harness": "TestInstanceLifecycleMinimal (chainmaker-vm-wasmer v2.4.0 production pool + SimContext.CallMethod)",
+        "libwasmer": {
+          "path": "<LOCAL_HOME>/mygitprojects/.worktrees/chainmaker-baseline-v1/build/release/chainmaker-v2.4.0_alpha-wx-org1.chainmaker.org/lib/libwasmer.so",
+          "size_bytes": 33508464,
+          "sha256": "dcdfa7164c58856f6e0c01597fd52c9a4c5f7da772751e3a874f7333612c3db9"
+        },
+        "go_version": "go version go1.25.0 linux/amd64"
+      },
+      "source": "profile.json:dynamic.meta"
+    },
+    "EV-STATIC-OPCODES": {
+      "class": "STATIC",
+      "description": "Module-wide static opcode occurrences (wasm-stats; not dynamic)",
+      "value": 1537384,
+      "source": "profile.json:static"
+    },
+    "EV-METHOD-STATIC": {
+      "class": "STATIC",
+      "description": "Static size of exported method `bigNumCal` body (wrapper only)",
+      "value": {
+        "name": "bigNumCal",
+        "body_size_bytes": 51,
+        "static_instruction_count": 23,
+        "top_opcode": "i32.const",
+        "category_breakdown": {
+          "variable": 4,
+          "numeric": 8,
+          "control": 7,
+          "call": 3,
+          "memory": 1
+        },
+        "note": "Body of the exported wrapper only. Callees (e.g. math/big) carry the algorithm; this size says nothing about CPU time."
+      },
+      "source": "function_inventory.json"
+    },
+    "EV-VM-CALL-P50": {
+      "class": "MEASURED_INSTRUMENTED",
+      "description": "P50 of SimContext.CallMethod (T6->T7), trace-instrumented",
+      "value": 14.743,
+      "source": "profile.json:dynamic.stages"
+    },
+    "EV-VM-CALL-P95": {
+      "class": "MEASURED_INSTRUMENTED",
+      "description": "P95 of SimContext.CallMethod, trace-instrumented",
+      "value": 17.968,
+      "source": "profile.json:dynamic.stages"
+    },
+    "EV-VM-GUEST-P50": {
+      "class": "MEASURED_INSTRUMENTED",
+      "description": "P50 of guest business body only (business_before->return)",
+      "value": 4.882,
+      "source": "profile.json:dynamic.stages"
+    },
+    "EV-VM-INSTANCE-TOTAL": {
+      "class": "MEASURED_INSTRUMENTED",
+      "description": "P50 of T0->T3 (Store+WASI+Instance+_start)",
+      "value": 8.342,
+      "source": "profile.json:dynamic.stages"
+    },
+    "EV-VM-INSTANTIATE": {
+      "class": "MEASURED_INSTRUMENTED",
+      "description": "P50 of T0->T1 (Store/WASI/NewInstance)",
+      "value": 2.675,
+      "source": "profile.json:dynamic.stages"
+    },
+    "EV-VM-WASI-START": {
+      "class": "MEASURED_INSTRUMENTED",
+      "description": "P50 of guest _start (T2->T3)",
+      "value": 3.756,
+      "source": "profile.json:dynamic.stages"
+    },
+    "EV-VM-CLOSE": {
+      "class": "MEASURED_INSTRUMENTED",
+      "description": "P50 of T8 close_begin->close_done",
+      "value": 9.502,
+      "source": "profile.json:dynamic.stages"
+    },
+    "EV-VM-GUEST-SHARE": {
+      "class": "MEASURED_INSTRUMENTED",
+      "description": "Guest business P50 / CallMethod P50 (both instrumented)",
+      "value": 0.3311,
+      "source": "derived from profile.json:dynamic.stages"
+    },
+    "EV-VM-INSTANCE-TO-CALL-RATIO": {
+      "class": "MEASURED_INSTRUMENTED",
+      "description": "Instance-creation P50 / CallMethod P50 (ratio of two stage P50s, both instrumented; NOT a share of end-to-end transaction time; n_inst=84 covers every traced instance creation incl. pool refill, n_call=42 mixes fresh and reuse calls)",
+      "value": 0.5658,
+      "source": "derived from profile.json:dynamic.stages"
+    },
+    "EV-VM-CALL-TAIL": {
+      "class": "MEASURED_INSTRUMENTED",
+      "description": "CallMethod P95/P50 tail ratio",
+      "value": 1.2187,
+      "source": "derived"
+    },
+    "EV-VM-TRACE-OVERHEAD": {
+      "class": "MEASURED_INSTRUMENTED",
+      "description": "Independent 8 MiB SHA-256 reference / CallMethod P50 (instrumentation floor share)",
+      "value": 0.1424,
+      "source": "host measurement + derived"
+    }
+  },
+  "static": {
+    "class": "STATIC",
+    "total_static_opcodes": 1537384,
+    "defined_functions": 2819,
+    "code_section_bytes": 2979122,
+    "go_runtime_stdlib_bytes_estimate": 1834501,
+    "contract_user_bytes_estimate": 1144621,
+    "reconciliation_ok": true,
+    "note": "Static occurrence counts / byte sizes. NOT execution counts and NOT time."
+  },
+  "method_static": {
+    "name": "bigNumCal",
+    "body_size_bytes": 51,
+    "static_instruction_count": 23,
+    "top_opcode": "i32.const",
+    "category_breakdown": {
+      "variable": 4,
+      "numeric": 8,
+      "control": 7,
+      "call": 3,
+      "memory": 1
+    },
+    "note": "Body of the exported wrapper only. Callees (e.g. math/big) carry the algorithm; this size says nothing about CPU time."
+  },
+  "dynamic": {
+    "status": "MEASURED",
+    "reason": null,
+    "method": "bigNumCal",
+    "trace_mode": "audit",
+    "sample_accounting": {
+      "requested_samples": 30,
+      "warmup_requested": 3,
+      "warmup_scope": "first N samples per stage per `go test -count` iteration",
+      "go_test_iterations": 6,
+      "calls_per_iteration": 10,
+      "fresh_calls_observed": 30,
+      "reuse_calls_observed": 30,
+      "calls_observed": 60,
+      "instances_observed": 102,
+      "instances_per_iteration_observed": 17.0,
+      "stage_samples_before_warmup": {
+        "new_instance_instantiate": 102,
+        "wasi_start": 102,
+        "new_instance_total": 102,
+        "call_method": 60,
+        "guest_business_call": 60,
+        "close_deallocate": 101,
+        "close_total": 101
+      },
+      "warmup_dropped_per_stage": {
+        "new_instance_instantiate": 18,
+        "wasi_start": 18,
+        "new_instance_total": 18,
+        "call_method": 18,
+        "guest_business_call": 18,
+        "close_deallocate": 18,
+        "close_total": 18
+      },
+      "stage_samples": {
+        "new_instance_instantiate": 84,
+        "wasi_start": 84,
+        "new_instance_total": 84,
+        "call_method": 42,
+        "guest_business_call": 42,
+        "close_deallocate": 83,
+        "close_total": 83
+      },
+      "note": "requested_samples counts fresh CallMethod samples; every iteration also runs 5 reuse-path calls, so calls_observed is about twice requested_samples. Instance count is traced, not assumed."
+    },
+    "correctness": {
+      "ok": true,
+      "checks": {
+        "result_code_all_zero": true,
+        "gas_deterministic": true,
+        "parameter_bytes_consistent": true,
+        "no_call_errors": true,
+        "wasi_start_normal": true,
+        "memory_size_unchanged": true,
+        "callmethod_memory_delta_nonzero": true,
+        "fresh_summary_present": true,
+        "all_stages_measured": true,
+        "ctx_ptr_unique_per_call": true
+      },
+      "critical_checks": [
+        "result_code_all_zero",
+        "gas_deterministic",
+        "parameter_bytes_consistent",
+        "no_call_errors",
+        "wasi_start_normal",
+        "memory_size_unchanged",
+        "callmethod_memory_delta_nonzero",
+        "fresh_summary_present",
+        "all_stages_measured"
+      ],
+      "result_codes": [
+        "0"
+      ],
+      "call_samples": 60,
+      "gas_used_values": [
+        105920
+      ],
+      "parameter_bytes_values": [
+        399
+      ],
+      "ctx_ptr_samples": 30,
+      "callmethod_deltas": 30,
+      "callmethod_changed_bytes_min": 4747,
+      "callmethod_changed_bytes_max": 4750,
+      "start_errors": [],
+      "call_errors": [],
+      "fresh_summary": [
+        {
+          "samples": 10,
+          "distinct_hashes": 10
+        },
+        {
+          "samples": 10,
+          "distinct_hashes": 10
+        },
+        {
+          "samples": 10,
+          "distinct_hashes": 10
+        },
+        {
+          "samples": 10,
+          "distinct_hashes": 10
+        },
+        {
+          "samples": 10,
+          "distinct_hashes": 10
+        },
+        {
+          "samples": 10,
+          "distinct_hashes": 10
+        }
+      ],
+      "distinct_fresh_memory_hashes": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "fresh_memory_note": "Fresh instances do not share one memory image (distinct_hashes > 1 is expected and is NOT a failure).",
+      "check": "result_code==0 for every measured call; gas identical across all calls; _start exited via WASI ExitCode::0; no CallMethod error; guest memory size unchanged with non-zero dirty bytes per call; FRESH_SUMMARY present with 10 fresh instances per iteration."
+    },
+    "stages": {
+      "new_instance_instantiate": {
+        "unit": "ms",
+        "samples": 84,
+        "p50": 2.675,
+        "p95": 5.296,
+        "min": 1.568,
+        "max": 6.71,
+        "_source": "MEASURED",
+        "_perturbation": "TRACE_INSTRUMENTED_NOT_BASELINE"
+      },
+      "wasi_start": {
+        "unit": "ms",
+        "samples": 84,
+        "p50": 3.756,
+        "p95": 5.426,
+        "min": 2.877,
+        "max": 7.331,
+        "_source": "MEASURED",
+        "_perturbation": "TRACE_INSTRUMENTED_NOT_BASELINE"
+      },
+      "new_instance_total": {
+        "unit": "ms",
+        "samples": 84,
+        "p50": 8.342,
+        "p95": 12.243,
+        "min": 6.301,
+        "max": 14.421,
+        "_source": "MEASURED",
+        "_perturbation": "TRACE_INSTRUMENTED_NOT_BASELINE"
+      },
+      "call_method": {
+        "unit": "ms",
+        "samples": 42,
+        "p50": 14.743,
+        "p95": 17.968,
+        "min": 13.419,
+        "max": 19.09,
+        "_source": "MEASURED",
+        "_perturbation": "TRACE_INSTRUMENTED_NOT_BASELINE"
+      },
+      "guest_business_call": {
+        "unit": "ms",
+        "samples": 42,
+        "p50": 4.882,
+        "p95": 7.239,
+        "min": 4.314,
+        "max": 8.525,
+        "_source": "MEASURED",
+        "_perturbation": "TRACE_INSTRUMENTED_NOT_BASELINE"
+      },
+      "close_deallocate": {
+        "unit": "ms",
+        "samples": 83,
+        "p50": 4.606,
+        "p95": 6.515,
+        "min": 3.908,
+        "max": 8.831,
+        "_source": "MEASURED",
+        "_perturbation": "TRACE_INSTRUMENTED_NOT_BASELINE"
+      },
+      "close_total": {
+        "unit": "ms",
+        "samples": 83,
+        "p50": 9.502,
+        "p95": 12.579,
+        "min": 8.568,
+        "max": 14.17,
+        "_source": "MEASURED",
+        "_perturbation": "TRACE_INSTRUMENTED_NOT_BASELINE"
+      }
+    },
+    "perturbation": {
+      "classification": "TRACE_INSTRUMENTED_NOT_BASELINE",
+      "enabled": true,
+      "description": "instance_lifecycle_trace.go computes SHA-256 over the entire linear memory on every marker and prints JSON to stdout under a mutex. Timestamps are taken before that work, so every measured interval includes at least one full-memory SHA-256 plus JSON/stdout cost.",
+      "memory_bytes_hashed_per_marker": 3211264,
+      "unperturbed_baseline": "UNSUPPORTED: disabling the per-marker memory hash requires modifying the Go trace helper, which is outside the read-only adapter scope."
+    },
+    "instrumentation_reference_ms": 2.1,
+    "internal_consistency": {
+      "checks": {
+        "new_instance_total_covers_components": true,
+        "call_method_covers_guest_business": true,
+        "close_total_covers_deallocate": true
+      },
+      "ok": true,
+      "note": "P50-level structural sanity checks; not an accuracy proof."
+    },
+    "supported_methods": null,
+    "timeline_available": true
+  },
+  "metrics": {
+    "static.total_opcodes": {
+      "value": 1537384,
+      "unit": "count",
+      "class": "STATIC",
+      "evidence": "EV-STATIC-OPCODES",
+      "derivation": null
+    },
+    "static.code_section_bytes": {
+      "value": 2979122,
+      "unit": "bytes",
+      "class": "STATIC",
+      "evidence": "EV-STATIC-OPCODES",
+      "derivation": null
+    },
+    "static.user_code_bytes_estimate": {
+      "value": 1144621,
+      "unit": "bytes",
+      "class": "STATIC",
+      "evidence": "EV-STATIC-OPCODES",
+      "derivation": "name-prefix heuristic (Go runtime/stdlib vs contract user code)"
+    },
+    "static.method_body_bytes": {
+      "value": 51,
+      "unit": "bytes",
+      "class": "STATIC",
+      "evidence": "EV-METHOD-STATIC",
+      "derivation": null
+    },
+    "static.method_instr_count": {
+      "value": 23,
+      "unit": "count",
+      "class": "STATIC",
+      "evidence": "EV-METHOD-STATIC",
+      "derivation": null
+    },
+    "vm.call_method_p50_ms": {
+      "value": 14.743,
+      "unit": "ms",
+      "class": "MEASURED_INSTRUMENTED",
+      "evidence": "EV-VM-CALL-P50",
+      "derivation": null
+    },
+    "vm.call_method_p95_ms": {
+      "value": 17.968,
+      "unit": "ms",
+      "class": "MEASURED_INSTRUMENTED",
+      "evidence": "EV-VM-CALL-P95",
+      "derivation": null
+    },
+    "vm.guest_business_p50_ms": {
+      "value": 4.882,
+      "unit": "ms",
+      "class": "MEASURED_INSTRUMENTED",
+      "evidence": "EV-VM-GUEST-P50",
+      "derivation": null
+    },
+    "vm.new_instance_total_p50_ms": {
+      "value": 8.342,
+      "unit": "ms",
+      "class": "MEASURED_INSTRUMENTED",
+      "evidence": "EV-VM-INSTANCE-TOTAL",
+      "derivation": null
+    },
+    "vm.new_instance_instantiate_p50_ms": {
+      "value": 2.675,
+      "unit": "ms",
+      "class": "MEASURED_INSTRUMENTED",
+      "evidence": "EV-VM-INSTANTIATE",
+      "derivation": null
+    },
+    "vm.wasi_start_p50_ms": {
+      "value": 3.756,
+      "unit": "ms",
+      "class": "MEASURED_INSTRUMENTED",
+      "evidence": "EV-VM-WASI-START",
+      "derivation": null
+    },
+    "vm.close_total_p50_ms": {
+      "value": 9.502,
+      "unit": "ms",
+      "class": "MEASURED_INSTRUMENTED",
+      "evidence": "EV-VM-CLOSE",
+      "derivation": null
+    },
+    "vm.guest_business_share": {
+      "value": 0.3311,
+      "unit": "ratio",
+      "class": "MEASURED_INSTRUMENTED",
+      "evidence": "EV-VM-GUEST-SHARE",
+      "derivation": "guest_business_p50 / call_method_p50"
+    },
+    "vm.instance_to_call_p50_ratio": {
+      "value": 0.5658,
+      "unit": "ratio",
+      "class": "MEASURED_INSTRUMENTED",
+      "evidence": "EV-VM-INSTANCE-TO-CALL-RATIO",
+      "derivation": "new_instance_total_p50 / call_method_p50; a stage-P50 ratio, not a transaction-total share and not an unperturbed baseline; sample composition differs (instances=84, calls=42), so treat it as an order-of-magnitude comparison only"
+    },
+    "vm.call_tail_ratio": {
+      "value": 1.2187,
+      "unit": "ratio",
+      "class": "MEASURED_INSTRUMENTED",
+      "evidence": "EV-VM-CALL-TAIL",
+      "derivation": "call_method_p95 / call_method_p50"
+    },
+    "vm.trace_overhead_floor_ratio": {
+      "value": 0.1424,
+      "unit": "ratio",
+      "class": "MEASURED_INSTRUMENTED",
+      "evidence": "EV-VM-TRACE-OVERHEAD",
+      "derivation": "instrumentation_reference_ms / call_method_p50 (reference floor, not subtracted)"
+    },
+    "vm.instrumentation_reference_ms": {
+      "value": 2.1,
+      "unit": "ms",
+      "class": "MEASURED",
+      "evidence": "EV-VM-TRACE-OVERHEAD",
+      "derivation": "Python hashlib SHA-256 over one 8 MiB buffer on the analysis host"
+    },
+    "vm.calls_observed": {
+      "value": 60,
+      "unit": "count",
+      "class": "MEASURED",
+      "evidence": "EV-VM-ENVIRONMENT",
+      "derivation": "observed contract calls (fresh + reuse), not requested samples"
+    },
+    "vm.instances_observed": {
+      "value": 102,
+      "unit": "count",
+      "class": "MEASURED",
+      "evidence": "EV-VM-ENVIRONMENT",
+      "derivation": null
+    }
+  },
+  "unsupported": [
+    "Per-function dynamic CPU hotspots (no perf / Wasmer jitdump in this build).",
+    "Host->Guest function-level call stacks.",
+    "Unperturbed (trace-free) stage baseline: the read-only trace helper hashes the full linear memory at every marker and cannot be switched off without modifying the Go diagnostic code."
+  ],
+  "warnings": [
+    "All VM stage timings are TRACE_INSTRUMENTED_NOT_BASELINE (the trace helper SHA-256 hashes the whole linear memory at every marker)."
+  ],
+  "source_artifacts": {
+    "profile": "<POC_ROOT>\\reports\\phase3\\demo_a\\raw_analysis\\profile.json",
+    "opcode_distribution": "<POC_ROOT>\\reports\\phase3\\demo_a\\raw_analysis\\opcode_distribution.json",
+    "function_inventory": "<POC_ROOT>\\reports\\phase3\\demo_a\\raw_analysis\\function_inventory.json",
+    "wasm_size_report": "<POC_ROOT>\\reports\\phase3\\demo_a\\raw_analysis\\wasm_size_report.json",
+    "timeline": "<POC_ROOT>\\reports\\phase3\\demo_a\\raw_analysis\\timeline.json",
+    "summary": "<POC_ROOT>\\reports\\phase3\\demo_a\\raw_analysis\\summary.md"
+  },
+  "notes": [
+    "Static opcode counts are NOT dynamic execution counts and are never converted into CPU time.",
+    "`vm.instance_to_call_p50_ratio` divides two stage P50s. It is not a share of end-to-end transaction time.",
+    "All VM stage timings are TRACE_INSTRUMENTED_NOT_BASELINE: they support stage-cost observation only, not an unperturbed bottleneck verdict.",
+    "Natural-language explanations must cite evidence IDs; numbers must come from `metrics`/`evidence` only."
+  ],
+  "native_proxy_note": "Native Go benchmarks (poc-go-bench) are algorithm-cost proxies, NOT in-WASM runtime performance."
+}

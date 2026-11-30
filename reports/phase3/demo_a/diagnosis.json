@@ -1,0 +1,1150 @@
+{
+  "schema": "cm-doctor/diagnosis-v1",
+  "generated_at": "2026-11-27T12:40:17",
+  "label": "compute-go-cvw.wasm · bigNumCal",
+  "simulated": false,
+  "rules_file": "<POC_ROOT>\\skills\\chainmaker-performance-doctor\\rules\\bottlenecks.yaml",
+  "category_names": {
+    "txpool_congestion": "交易池拥塞",
+    "execution_bottleneck": "交易执行瓶颈",
+    "consensus_delay": "共识延迟",
+    "network_communication": "网络通信问题",
+    "state_database": "状态数据库性能问题"
+  },
+  "inputs": {
+    "analysis": "<POC_ROOT>\\reports\\phase3\\demo_a\\analysis.json",
+    "profile": null,
+    "logs": [],
+    "config": null
+  },
+  "analysis": {
+    "subject": {
+      "wasm": "<POC_ROOT>\\data\\compute-go-cvw.wasm",
+      "sha256": "e8b1fe3648b9f731f90352aff1796195f9f1efd1c4043bafec966fac53952507",
+      "size_bytes": 4628317,
+      "method": "bigNumCal",
+      "mode": "runtime",
+      "contract_name": "lifecycle_compute_1.0.0"
+    },
+    "environment": {
+      "analysis_host": {
+        "platform": "Windows-11-10.0.26300-SP0",
+        "python": "3.13.15"
+      },
+      "tool_versions": {
+        "wasm-validate": "1.0.34",
+        "wasm-stats": "1.0.34",
+        "wasm-objdump": "1.0.34",
+        "twiggy": "twiggy-opt 0.8.0"
+      },
+      "vm_module": "chainmaker.org/chainmaker/vm-wasmer/v2 @ v2.4.0",
+      "libwasmer": {
+        "path": "<LOCAL_HOME>/mygitprojects/.worktrees/chainmaker-baseline-v1/build/release/chainmaker-v2.4.0_alpha-wx-org1.chainmaker.org/lib/libwasmer.so",
+        "size_bytes": 33508464,
+        "sha256": "dcdfa7164c58856f6e0c01597fd52c9a4c5f7da772751e3a874f7333612c3db9"
+      },
+      "go_version": "go version go1.25.0 linux/amd64",
+      "trace_mode": "audit",
+      "trace_perturbation": {
+        "classification": "TRACE_INSTRUMENTED_NOT_BASELINE",
+        "enabled": true,
+        "description": "instance_lifecycle_trace.go computes SHA-256 over the entire linear memory on every marker and prints JSON to stdout under a mutex. Timestamps are taken before that work, so every measured interval includes at least one full-memory SHA-256 plus JSON/stdout cost.",
+        "memory_bytes_hashed_per_marker": 3211264,
+        "unperturbed_baseline": "UNSUPPORTED: disabling the per-marker memory hash requires modifying the Go trace helper, which is outside the read-only adapter scope."
+      },
+      "instrumentation_reference_ms": 2.1
+    },
+    "dynamic_status": "MEASURED",
+    "unsupported": [
+      "Per-function dynamic CPU hotspots (no perf / Wasmer jitdump in this build).",
+      "Host->Guest function-level call stacks.",
+      "Unperturbed (trace-free) stage baseline: the read-only trace helper hashes the full linear memory at every marker and cannot be switched off without modifying the Go diagnostic code."
+    ],
+    "warnings": [
+      "All VM stage timings are TRACE_INSTRUMENTED_NOT_BASELINE (the trace helper SHA-256 hashes the whole linear memory at every marker)."
+    ]
+  },
+  "log_summary": null,
+  "summary": {
+    "nonzero_rounds": 0,
+    "rules_total": 18,
+    "triggered": 1,
+    "missing_evidence_rules": 14,
+    "errors": 0,
+    "by_category": {
+      "txpool_congestion": {
+        "triggered": 0,
+        "missing_evidence": 3
+      },
+      "execution_bottleneck": {
+        "triggered": 1,
+        "missing_evidence": 1
+      },
+      "consensus_delay": {
+        "triggered": 0,
+        "missing_evidence": 4
+      },
+      "network_communication": {
+        "triggered": 0,
+        "missing_evidence": 3
+      },
+      "state_database": {
+        "triggered": 0,
+        "missing_evidence": 3
+      }
+    }
+  },
+  "metrics": {
+    "static.total_opcodes": {
+      "value": 1537384,
+      "unit": "count",
+      "class": "STATIC",
+      "source": "EV-STATIC-OPCODES",
+      "evidence": "EV-STATIC-OPCODES",
+      "derivation": null
+    },
+    "static.code_section_bytes": {
+      "value": 2979122,
+      "unit": "bytes",
+      "class": "STATIC",
+      "source": "EV-STATIC-OPCODES",
+      "evidence": "EV-STATIC-OPCODES",
+      "derivation": null
+    },
+    "static.user_code_bytes_estimate": {
+      "value": 1144621,
+      "unit": "bytes",
+      "class": "STATIC",
+      "source": "EV-STATIC-OPCODES",
+      "evidence": "EV-STATIC-OPCODES",
+      "derivation": "name-prefix heuristic (Go runtime/stdlib vs contract user code)"
+    },
+    "static.method_body_bytes": {
+      "value": 51,
+      "unit": "bytes",
+      "class": "STATIC",
+      "source": "EV-METHOD-STATIC",
+      "evidence": "EV-METHOD-STATIC",
+      "derivation": null
+    },
+    "static.method_instr_count": {
+      "value": 23,
+      "unit": "count",
+      "class": "STATIC",
+      "source": "EV-METHOD-STATIC",
+      "evidence": "EV-METHOD-STATIC",
+      "derivation": null
+    },
+    "vm.call_method_p50_ms": {
+      "value": 14.743,
+      "unit": "ms",
+      "class": "MEASURED_INSTRUMENTED",
+      "source": "EV-VM-CALL-P50",
+      "evidence": "EV-VM-CALL-P50",
+      "derivation": null
+    },
+    "vm.call_method_p95_ms": {
+      "value": 17.968,
+      "unit": "ms",
+      "class": "MEASURED_INSTRUMENTED",
+      "source": "EV-VM-CALL-P95",
+      "evidence": "EV-VM-CALL-P95",
+      "derivation": null
+    },
+    "vm.guest_business_p50_ms": {
+      "value": 4.882,
+      "unit": "ms",
+      "class": "MEASURED_INSTRUMENTED",
+      "source": "EV-VM-GUEST-P50",
+      "evidence": "EV-VM-GUEST-P50",
+      "derivation": null
+    },
+    "vm.new_instance_total_p50_ms": {
+      "value": 8.342,
+      "unit": "ms",
+      "class": "MEASURED_INSTRUMENTED",
+      "source": "EV-VM-INSTANCE-TOTAL",
+      "evidence": "EV-VM-INSTANCE-TOTAL",
+      "derivation": null
+    },
+    "vm.new_instance_instantiate_p50_ms": {
+      "value": 2.675,
+      "unit": "ms",
+      "class": "MEASURED_INSTRUMENTED",
+      "source": "EV-VM-INSTANTIATE",
+      "evidence": "EV-VM-INSTANTIATE",
+      "derivation": null
+    },
+    "vm.wasi_start_p50_ms": {
+      "value": 3.756,
+      "unit": "ms",
+      "class": "MEASURED_INSTRUMENTED",
+      "source": "EV-VM-WASI-START",
+      "evidence": "EV-VM-WASI-START",
+      "derivation": null
+    },
+    "vm.close_total_p50_ms": {
+      "value": 9.502,
+      "unit": "ms",
+      "class": "MEASURED_INSTRUMENTED",
+      "source": "EV-VM-CLOSE",
+      "evidence": "EV-VM-CLOSE",
+      "derivation": null
+    },
+    "vm.guest_business_share": {
+      "value": 0.3311,
+      "unit": "ratio",
+      "class": "MEASURED_INSTRUMENTED",
+      "source": "EV-VM-GUEST-SHARE",
+      "evidence": "EV-VM-GUEST-SHARE",
+      "derivation": "guest_business_p50 / call_method_p50"
+    },
+    "vm.instance_to_call_p50_ratio": {
+      "value": 0.5658,
+      "unit": "ratio",
+      "class": "MEASURED_INSTRUMENTED",
+      "source": "EV-VM-INSTANCE-TO-CALL-RATIO",
+      "evidence": "EV-VM-INSTANCE-TO-CALL-RATIO",
+      "derivation": "new_instance_total_p50 / call_method_p50; a stage-P50 ratio, not a transaction-total share and not an unperturbed baseline; sample composition differs (instances=84, calls=42), so treat it as an order-of-magnitude comparison only"
+    },
+    "vm.call_tail_ratio": {
+      "value": 1.2187,
+      "unit": "ratio",
+      "class": "MEASURED_INSTRUMENTED",
+      "source": "EV-VM-CALL-TAIL",
+      "evidence": "EV-VM-CALL-TAIL",
+      "derivation": "call_method_p95 / call_method_p50"
+    },
+    "vm.trace_overhead_floor_ratio": {
+      "value": 0.1424,
+      "unit": "ratio",
+      "class": "MEASURED_INSTRUMENTED",
+      "source": "EV-VM-TRACE-OVERHEAD",
+      "evidence": "EV-VM-TRACE-OVERHEAD",
+      "derivation": "instrumentation_reference_ms / call_method_p50 (reference floor, not subtracted)"
+    },
+    "vm.instrumentation_reference_ms": {
+      "value": 2.1,
+      "unit": "ms",
+      "class": "MEASURED",
+      "source": "EV-VM-TRACE-OVERHEAD",
+      "evidence": "EV-VM-TRACE-OVERHEAD",
+      "derivation": "Python hashlib SHA-256 over one 8 MiB buffer on the analysis host"
+    },
+    "vm.calls_observed": {
+      "value": 60,
+      "unit": "count",
+      "class": "MEASURED",
+      "source": "EV-VM-ENVIRONMENT",
+      "evidence": "EV-VM-ENVIRONMENT",
+      "derivation": "observed contract calls (fresh + reuse), not requested samples"
+    },
+    "vm.instances_observed": {
+      "value": 102,
+      "unit": "count",
+      "class": "MEASURED",
+      "source": "EV-VM-ENVIRONMENT",
+      "evidence": "EV-VM-ENVIRONMENT",
+      "derivation": null
+    }
+  },
+  "rule_results": [
+    {
+      "id": "TP-001",
+      "title": "交易池取交易耗时占交易池总耗时主导",
+      "category": "txpool_congestion",
+      "severity": "high",
+      "priority": 3,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "txpool.fetch_p50_ms",
+        "txpool.total_p50_ms",
+        "txpool.fetch_share"
+      ],
+      "condition": "txpool.fetch_share >= 0.5 and txpool.fetch_p50_ms >= 50",
+      "bottleneck_type": "交易池拥塞",
+      "evidence_source": "system.log: 'FetchTxs, height:H'（txpool-normal）或 'FetchTxBatches, height:H'（txpool-batch）中的 fetch/total 字段",
+      "on_missing": "缺少 FetchTxs/FetchTxBatches 行 → MISSING_EVIDENCE；不得用 TPS 或区块高度自行反推",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "交易池内可打包交易数量大，取交易时逐笔校验/排序/去重",
+        "pending 队列过长（pool_size 配置偏大或上游发送速率超过出块吞吐）",
+        "交易池与共识/区块构造在同一进程内争抢 CPU"
+      ],
+      "recommendations": [
+        "核对 txpool.pool_size 与 batch_max_size，按实测出块能力下调池上限或启用批量池（txpool-batch）",
+        "在客户端侧限流，避免瞬时灌入超过单块可执行交易数",
+        "为 txpool 单独观测 fetch/prune 比例，确认瓶颈在取交易而不是清理"
+      ],
+      "verification_steps": [
+        "固定并发与交易大小，重复采集同一高度区间的 FetchTxs fetch/total",
+        "对照实验：仅调整 pool_size 一个变量，比较 fetch_p50 与 block interval 变化",
+        "判定阈值：fetch_p50 下降 ≥30% 且 total_p50 下降 ≥15% 视为有效"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "txpool.fetch_p50_ms",
+        "txpool.total_p50_ms",
+        "txpool.fetch_share"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "TP-002",
+      "title": "交易池单块取交易绝对耗时过高",
+      "category": "txpool_congestion",
+      "severity": "medium",
+      "priority": 4,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "txpool.total_p50_ms"
+      ],
+      "condition": "txpool.total_p50_ms >= 200",
+      "bottleneck_type": "交易池拥塞",
+      "evidence_source": "system.log: 'FetchTxs, height:H' 的 total 字段（链自身计时）",
+      "on_missing": "缺少 txpool total 字段 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "单块打包交易数过多或交易体积过大",
+        "交易池索引/去重结构在大量 pending 交易下退化",
+        "磁盘或 CPU 资源竞争"
+      ],
+      "recommendations": [
+        "降低单块打包上限（block tx capacity）并观察 total 是否随之下跌",
+        "检查交易大小分布，限制超大 payload 交易",
+        "为交易池进程设置 CPU 亲和与内存上限，排除资源争抢"
+      ],
+      "verification_steps": [
+        "阶梯式改变 block tx capacity（如 500/1000/2000），记录 txpool.total_p50",
+        "同时记录 CPU 使用率，确认 total 与 CPU 同步变化",
+        "判定阈值：total_p50 回到 100ms 以下视为缓解"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "txpool.total_p50_ms"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "TP-003",
+      "title": "交易池清理（prune）耗时异常",
+      "category": "txpool_congestion",
+      "severity": "low",
+      "priority": 6,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "txpool.prune_p50_ms",
+        "txpool.total_p50_ms"
+      ],
+      "condition": "txpool.prune_p50_ms >= 30 and txpool.prune_p50_ms / txpool.total_p50_ms >= 0.3",
+      "bottleneck_type": "交易池拥塞",
+      "evidence_source": "system.log: 'FetchTxs' 的 prune 字段",
+      "on_missing": "缺 prune 字段 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "已上链交易未及时从池中移除，导致每次都要扫描大量失效交易",
+        "批量删除阈值配置不合理"
+      ],
+      "recommendations": [
+        "检查交易池 remove/prune 触发条件与批量大小",
+        "确认共识回调（commit 通知）及时送达交易池"
+      ],
+      "verification_steps": [
+        "对比 prune 峰值与 commit 回调延迟",
+        "判定阈值：prune_p50 降到 total 的 10% 以下"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "txpool.prune_p50_ms",
+        "txpool.total_p50_ms"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "EX-001",
+      "title": "合约方法单次执行（CallMethod）绝对耗时过高",
+      "category": "execution_bottleneck",
+      "severity": "high",
+      "priority": 2,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "vm.call_method_p50_ms"
+      ],
+      "condition": "vm.call_method_p50_ms >= 50",
+      "bottleneck_type": "交易执行瓶颈",
+      "evidence_source": "VM harness: T6 call_before -> T7 call_return 的 P50（MEASURED_INSTRUMENTED）",
+      "on_missing": "未做动态测量或方法不被支持 → MISSING_EVIDENCE（不得用静态指令数代替）",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "合约算法本身复杂度高（大数运算/哈希/序列化）",
+        "解释执行开销与宿主调用往返",
+        "gas 计量与参数编解码占比较高"
+      ],
+      "recommendations": [
+        "对热点方法做算法层优化（减少大数迭代次数、复用 buffer、避免重复序列化）",
+        "把可预计算的结果前移到链下，链上只存校验摘要",
+        "在函数级动态采样可用前，用对照实验（改算法前后）验证收益"
+      ],
+      "verification_steps": [
+        "同一输入、同一节点、同一采样数下对比优化前后 call_method_p50/p95",
+        "保持 gas 上限与参数不变，仅改合约逻辑",
+        "判定阈值：call_method_p50 下降 ≥20% 且 correctness.ok 仍为 true"
+      ],
+      "status": "NOT_TRIGGERED",
+      "metrics": {
+        "vm.call_method_p50_ms": 14.743
+      },
+      "missing": []
+    },
+    {
+      "id": "EX-002",
+      "title": "执行时间主要消耗在合约业务体（guest business）",
+      "category": "execution_bottleneck",
+      "severity": "medium",
+      "priority": 3,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "vm.guest_business_share",
+        "vm.guest_business_p50_ms"
+      ],
+      "condition": "vm.guest_business_share >= 0.6 and vm.guest_business_p50_ms >= 2",
+      "bottleneck_type": "交易执行瓶颈",
+      "evidence_source": "VM harness: business_before -> business_return 占 call_method 的比例（MEASURED_INSTRUMENTED）",
+      "on_missing": "未做动态测量 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "合约算法（如 math/big 大数运算）主导执行时间",
+        "循环次数与输入规模线性相关",
+        "频繁内存分配导致 GC 压力"
+      ],
+      "recommendations": [
+        "优化算法复杂度或减少迭代次数",
+        "预分配大数/切片容量，减少逃逸与 GC",
+        "将可并行的纯计算拆分为多次交易或链下计算"
+      ],
+      "verification_steps": [
+        "改变输入规模（n=10/100/1000），记录 guest_business_p50 的增长斜率",
+        "同时采集闭包/GC 指标或原生 Go benchmark 作为算法成本代理",
+        "判定阈值：同输入下斜率下降 ≥20%"
+      ],
+      "status": "NOT_TRIGGERED",
+      "metrics": {
+        "vm.guest_business_share": 0.3311,
+        "vm.guest_business_p50_ms": 4.882
+      },
+      "missing": []
+    },
+    {
+      "id": "EX-003",
+      "title": "Fresh VM 实例创建/初始化成本与单次调用耗时处于同一量级",
+      "category": "execution_bottleneck",
+      "severity": "high",
+      "priority": 2,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "vm.instance_to_call_p50_ratio",
+        "vm.new_instance_total_p50_ms"
+      ],
+      "condition": "vm.instance_to_call_p50_ratio >= 0.5 and vm.new_instance_total_p50_ms >= 3",
+      "bottleneck_type": "交易执行瓶颈（阶段开销，不是交易总耗时占比）",
+      "evidence_source": "VM harness: new_instance_total(T0->T3) 与 call_method(T6->T7) 的 P50 之比；两者均含 trace 插桩成本",
+      "on_missing": "未做动态测量 → MISSING_EVIDENCE",
+      "fact_scope": "该比值只是两个阶段 P50 的比值（实例创建 / 单次调用），不是单笔交易端到端耗时占比；两侧样本口径可能不同（实例侧含池填充，调用侧含 fresh+reuse），只能作量级对比。证据为 MEASURED_INSTRUMENTED（trace 插桩），只能支持阶段开销观察，不能直接断定无扰动性能瓶颈。",
+      "root_cause_hypotheses": [
+        "实例池未命中或每次交易都走 fresh 实例（需池命中率/复用路径日志确认）",
+        "WASI _start 或 Store/Instance 初始化成本偏高（需拆分 instantiate 与 _start 确认）",
+        "实例创建位于交易关键路径且串行执行（需线程/队列证据确认）"
+      ],
+      "probable_causes": [
+        "实例创建/初始化路径与调用路径处于同一量级，值得优先核查"
+      ],
+      "recommendations": [
+        "优先降低 fresh 实例的创建与初始化成本：复用已编译模块/预热 Store、精简 _start 初始化工作，并用同输入 A/B 复测",
+        "确认实例创建是否位于交易关键路径并串行执行；若是，评估并发创建或启动期预热",
+        "（备选对照方案，不是默认建议）实例复用：仅先在只读方法上验证状态隔离、gas 与返回值一致后，才可作为对照实验比较 fresh/reuse"
+      ],
+      "verification_steps": [
+        "保持 correctness.ok=true，对比优化 fresh 创建/初始化前后 new_instance_total_p50、wasi_start_p50",
+        "分离 instantiate 与 _start 两个阶段，确认成本落点（本 harness 已有分阶段数据）",
+        "判定阈值：instance_to_call_p50_ratio < 0.3 且 correctness.ok 保持 true；注意该阈值只针对阶段比值",
+        "实例复用只作为对照实验：必须同时验证状态隔离、gas 与返回值一致，不得默认启用"
+      ],
+      "status": "TRIGGERED",
+      "metrics": {
+        "vm.instance_to_call_p50_ratio": 0.5658,
+        "vm.new_instance_total_p50_ms": 8.342
+      },
+      "missing": []
+    },
+    {
+      "id": "EX-004",
+      "title": "插桩成本在测量区间中占比过高，动态结论受限",
+      "category": "execution_bottleneck",
+      "severity": "medium",
+      "priority": 5,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "vm.trace_overhead_floor_ratio",
+        "vm.instrumentation_reference_ms"
+      ],
+      "condition": "vm.trace_overhead_floor_ratio >= 0.25",
+      "bottleneck_type": "交易执行瓶颈（测量口径问题）",
+      "evidence_source": "trace 每个标记点对整个 linear memory 做 SHA-256 的实测参考值 / call_method_p50",
+      "on_missing": "缺少插桩参考值 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "instance_lifecycle_trace.go 无条件对整块内存做 SHA-256（8 MiB 量级）",
+        "标记点位于被测区间内部，计时包含哈希与 stdout 锁"
+      ],
+      "recommendations": [
+        "把该结论标记为『需要无扰动复测』，不要据此定容量",
+        "用同一台机器的原生 Go benchmark 仅作算法成本代理，不做差值修正",
+        "若要无扰动基线，需要另行实现可关闭 trace 的诊断测试（当前不在只读范围内）"
+      ],
+      "verification_steps": [
+        "在同一机器实测 8 MiB SHA-256 耗时，确认与报告参考值一致",
+        "以 pow2 缩小内存页数重测，观察区间耗时是否随之下降",
+        "判定阈值：插桩占比 <10% 时才可把测量值当作接近无扰动"
+      ],
+      "status": "NOT_TRIGGERED",
+      "metrics": {
+        "vm.trace_overhead_floor_ratio": 0.1424,
+        "vm.instrumentation_reference_ms": 2.1
+      },
+      "missing": []
+    },
+    {
+      "id": "EX-005",
+      "title": "区块构造阶段 VM 执行占比过高",
+      "category": "execution_bottleneck",
+      "severity": "medium",
+      "priority": 3,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "core.proposer_vm_p50_ms",
+        "core.proposer_total_p50_ms"
+      ],
+      "condition": "core.proposer_vm_p50_ms / core.proposer_total_p50_ms >= 0.4 and core.proposer_vm_p50_ms >= 50",
+      "bottleneck_type": "交易执行瓶颈",
+      "evidence_source": "system.log: 'proposer success [H]' 的 vm 与 total 字段（core proposer 计时）",
+      "on_missing": "缺 proposer success 行 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "区块内交易执行串行，单笔执行耗时叠加",
+        "合约方法复杂度高或实例冷启动"
+      ],
+      "recommendations": [
+        "优先优化执行耗时最高的合约方法（见 EX-001/EX-002）",
+        "评估提高并行执行度或缩短单块交易数"
+      ],
+      "verification_steps": [
+        "固定交易集合，比较优化合约前后的 proposer vm 字段",
+        "判定阈值：vm/total 占比下降 ≥10 个百分点"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "core.proposer_vm_p50_ms",
+        "core.proposer_total_p50_ms"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "CS-001",
+      "title": "Proposal 阶段耗时过长",
+      "category": "consensus_delay",
+      "severity": "critical",
+      "priority": 1,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "consensus.proposal_p50_ms"
+      ],
+      "condition": "consensus.proposal_p50_ms >= 1000",
+      "bottleneck_type": "共识延迟",
+      "evidence_source": "system.log: 'consensus cost: {\"Height\":H,...}' 的 Proposal 字段（Go Duration 字符串，需正确解析）",
+      "on_missing": "缺 consensus cost 行 → MISSING_EVIDENCE；注意不能用旧脚本的整数截断解析",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "交易池取交易/区块构造慢，导致提案迟迟不能发出",
+        "主节点 CPU 饱和或磁盘慢",
+        "提案被反复重发（视图切换）"
+      ],
+      "recommendations": [
+        "先排除交易池与执行瓶颈（TP-*/EX-*），Proposal 阶段常是它们的下游",
+        "检查主节点资源使用（CPU/IO）与日志中的视图切换次数",
+        "核对 TBFT 超时参数与网络 RTT 是否匹配"
+      ],
+      "verification_steps": [
+        "按高度对齐 Proposal 与 txpool/proposer 字段，确认时间去向",
+        "在同一高度区间对比主节点切换前后",
+        "判定阈值：proposal_p50 < 500ms"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "consensus.proposal_p50_ms"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "CS-002",
+      "title": "Prevote/Precommit 投票阶段耗时过长",
+      "category": "consensus_delay",
+      "severity": "high",
+      "priority": 2,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "consensus.prevote_p50_ms",
+        "consensus.precommit_p50_ms"
+      ],
+      "condition": "consensus.prevote_p50_ms >= 500 or consensus.precommit_p50_ms >= 500",
+      "bottleneck_type": "共识延迟",
+      "evidence_source": "system.log: 'consensus cost' 的 Prevote/Precommit 字段",
+      "on_missing": "缺 consensus cost 行 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "投票消息传播慢或丢包重传",
+        "从节点验证区块慢（含 VM 重放）",
+        "节点间时钟/网络抖动"
+      ],
+      "recommendations": [
+        "先看 NW-001/CS-003 排除网络与 WAL 因素",
+        "检查从节点 verify success 的 vm 字段，确认验证是否拖慢投票",
+        "核对 gossip/共识消息队列是否积压"
+      ],
+      "verification_steps": [
+        "对比各节点同一高度的投票时间戳",
+        "引入网络延迟注入对照（隔离环境）",
+        "判定阈值：prevote_p50 与 precommit_p50 均 < 200ms"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "consensus.prevote_p50_ms",
+        "consensus.precommit_p50_ms"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "CS-003",
+      "title": "共识 WAL 落盘耗时过高",
+      "category": "consensus_delay",
+      "severity": "high",
+      "priority": 2,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "consensus.wal_save_p50_ms"
+      ],
+      "condition": "consensus.wal_save_p50_ms >= 100",
+      "bottleneck_type": "共识延迟",
+      "evidence_source": "system.log: '(H/R/PRECOMMIT) consensus save wal' 的 total 字段",
+      "on_missing": "缺 consensus save wal 行 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "WAL 所在磁盘 IOPS 不足或与其他写放大叠加",
+        "marshal 数据量大（区块/投票集合大）",
+        "fsync 策略过于保守"
+      ],
+      "recommendations": [
+        "把 WAL 放到独立低延迟磁盘，避免与状态库争用",
+        "检查 marshalData/marshalEntry 占比，必要时减少冗余字段",
+        "评估批量提交/异步刷盘策略（需保证崩溃一致性）"
+      ],
+      "verification_steps": [
+        "记录 wal total 与磁盘 await/util 的同期曲线",
+        "更换磁盘或目录后重测",
+        "判定阈值：wal_save_p50 < 30ms"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "consensus.wal_save_p50_ms"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "CS-004",
+      "title": "出块间隔过长",
+      "category": "consensus_delay",
+      "severity": "critical",
+      "priority": 1,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "core.commit_interval_p50_ms"
+      ],
+      "condition": "core.commit_interval_p50_ms >= 3000",
+      "bottleneck_type": "共识延迟",
+      "evidence_source": "system.log: 'commit block [H' 的 interval 字段（节点两次提交间隔）",
+      "on_missing": "缺 commit block 行 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "共识超时参数过大或频繁视图切换",
+        "交易不足导致空块等待（需结合交易提交速率判断）",
+        "上游阶段（交易池/执行/存储）累计变慢"
+      ],
+      "recommendations": [
+        "先判断是『无交易等待』还是『有交易但慢』：对比 txpool total 与 interval",
+        "核对共识超时与出块间隔配置",
+        "排除下游执行/存储瓶颈"
+      ],
+      "verification_steps": [
+        "以固定交易发送速率重测 interval",
+        "统计视图切换次数与轮次分布（不要只看 round 0）",
+        "判定阈值：interval_p50 接近配置出块间隔（±20%）"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "core.commit_interval_p50_ms"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "NW-001",
+      "title": "多节点提交时间偏差过大（跨节点时钟口径）",
+      "category": "network_communication",
+      "severity": "high",
+      "priority": 3,
+      "fact_class": "HYPOTHESIS",
+      "requires": [
+        "network.commit_skew_p50_ms",
+        "network.nodes_observed"
+      ],
+      "condition": "network.commit_skew_p50_ms >= 300 and network.nodes_observed >= 2",
+      "bottleneck_type": "网络通信问题",
+      "evidence_source": "多节点 system.log 的 'commit block [H' 行首时间戳，同一高度 max-min",
+      "on_missing": "只有单节点日志 → MISSING_EVIDENCE（单节点无法计算跨节点偏差）",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "节点间网络 RTT 高或丢包重传",
+        "节点时钟未做 NTP 同步（此时偏差不代表网络）",
+        "个别节点处理慢，提交滞后"
+      ],
+      "recommendations": [
+        "先确认所有节点 NTP 同步状态，再解释该指标",
+        "检查跨节点网络 RTT 与丢包率",
+        "定位滞后节点：保留每节点提交时间，不要只保留平均值"
+      ],
+      "verification_steps": [
+        "在同步时钟后重测 commit skew",
+        "对比 ping/共识消息 RTT 与 skew 的相关性",
+        "判定阈值：同步时钟后 skew_p50 < 100ms"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "network.commit_skew_p50_ms",
+        "network.nodes_observed"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "NW-002",
+      "title": "出块间隔抖动过大",
+      "category": "network_communication",
+      "severity": "medium",
+      "priority": 4,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "network.block_interval_cv",
+        "core.commit_interval_p50_ms"
+      ],
+      "condition": "network.block_interval_cv >= 0.5 and core.commit_interval_p50_ms >= 1000",
+      "bottleneck_type": "网络通信问题",
+      "evidence_source": "system.log: 'commit block [H' 的 interval 字段序列（P50 与变异系数）",
+      "on_missing": "缺 commit interval 序列 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "网络抖动导致投票/提案偶发超时",
+        "交易到达不均匀（突发流量）",
+        "GC 或磁盘抖动"
+      ],
+      "recommendations": [
+        "同时观察 CPU/GC 与网络指标，区分抖动来源",
+        "限制突发流量，使用恒定发送速率复测"
+      ],
+      "verification_steps": [
+        "恒定速率压测（隔离环境）对比 CV",
+        "判定阈值：interval CV < 0.3"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "network.block_interval_cv",
+        "core.commit_interval_p50_ms"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "NW-003",
+      "title": "提交时间偏差长尾过大",
+      "category": "network_communication",
+      "severity": "medium",
+      "priority": 4,
+      "fact_class": "HYPOTHESIS",
+      "requires": [
+        "network.commit_skew_p95_ms",
+        "network.nodes_observed"
+      ],
+      "condition": "network.commit_skew_p95_ms >= 1000 and network.nodes_observed >= 2",
+      "bottleneck_type": "网络通信问题",
+      "evidence_source": "多节点 'commit block [H' 时间戳，同一高度 max-min 的 P95",
+      "on_missing": "只有单节点日志 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "偶发网络重传/超时",
+        "某节点间歇性 IO 或 GC 停顿"
+      ],
+      "recommendations": [
+        "保留每节点时间序列，定位偶发滞后的具体节点",
+        "检查该节点 GC/IO 峰值与长尾是否重合"
+      ],
+      "verification_steps": [
+        "定位长尾高度，逐节点对比 commit 时间",
+        "判定阈值：skew_p95 < 300ms 且无单节点持续滞后"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "network.commit_skew_p95_ms",
+        "network.nodes_observed"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "ST-001",
+      "title": "区块落盘（put block）耗时过高",
+      "category": "state_database",
+      "severity": "high",
+      "priority": 2,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "storage.put_block_total_p50_ms"
+      ],
+      "condition": "storage.put_block_total_p50_ms >= 150",
+      "bottleneck_type": "状态数据库性能问题",
+      "evidence_source": "system.log: 'put block[H] quick' 或 'put block[H] common' 的 total 字段",
+      "on_missing": "缺 put block 行 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "磁盘写带宽/IOPS 不足或写放大",
+        "批量写批次过大或过小",
+        "状态库与 WAL 共用磁盘"
+      ],
+      "recommendations": [
+        "将状态库放到独立 SSD/NVMe，避免与 WAL/日志争用",
+        "调整 writeBatch 批次大小与缓存",
+        "检查是否开启了不必要的同步刷盘"
+      ],
+      "verification_steps": [
+        "记录 put block total 与磁盘 await/util 同步曲线",
+        "更换磁盘或调整批次后重测",
+        "判定阈值：put_block_total_p50 < 60ms"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "storage.put_block_total_p50_ms"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "ST-002",
+      "title": "落盘时间里 KVDB 写入占主导",
+      "category": "state_database",
+      "severity": "medium",
+      "priority": 3,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "storage.put_block_writekvdb_p50_ms",
+        "storage.put_block_total_p50_ms",
+        "storage.put_block_writekvdb_share"
+      ],
+      "condition": "storage.put_block_writekvdb_share >= 0.5 and storage.put_block_writekvdb_p50_ms >= 50",
+      "bottleneck_type": "状态数据库性能问题",
+      "evidence_source": "system.log: 'put block[H] common' 的 writeKvDB/total 字段（quick 模式对应 writeBatchChan）",
+      "on_missing": "缺 writeKvDB/writeBatchChan 字段 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "状态库写入路径成为唯一瓶颈（marshal/缓存不慢）",
+        "键值分布导致写放大或 compaction 峰值"
+      ],
+      "recommendations": [
+        "调整 LevelDB/RocksDB 写缓冲与 compaction 参数",
+        "评估批量写与 WAL 分离",
+        "减少单块状态写入量（合约状态设计优化）"
+      ],
+      "verification_steps": [
+        "对照 quick/common 两种落盘模式的占时结构",
+        "判定阈值：writeKvDB 占比 < 40%"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "storage.put_block_writekvdb_p50_ms",
+        "storage.put_block_total_p50_ms",
+        "storage.put_block_writekvdb_share"
+      ],
+      "metrics": {}
+    },
+    {
+      "id": "ST-003",
+      "title": "区块提交的数据库阶段耗时过高",
+      "category": "state_database",
+      "severity": "high",
+      "priority": 2,
+      "fact_class": "CONFIRMED_FACT",
+      "requires": [
+        "core.commit_db_p50_ms",
+        "core.commit_total_p50_ms"
+      ],
+      "condition": "core.commit_db_p50_ms >= 100",
+      "bottleneck_type": "状态数据库性能问题",
+      "evidence_source": "system.log: 'commit block [H' 的 db 与 total 字段",
+      "on_missing": "缺 commit block 行 → MISSING_EVIDENCE",
+      "fact_scope": null,
+      "root_cause_hypotheses": [],
+      "probable_causes": [
+        "提交阶段串行写状态库",
+        "与 put block 重复写同一批数据（写放大）",
+        "磁盘 IO 饱和"
+      ],
+      "recommendations": [
+        "合并/减少重复落盘路径",
+        "把提交阶段写操作与区块落盘解耦（需保证一致性）",
+        "监控磁盘队列深度与写放大系数"
+      ],
+      "verification_steps": [
+        "对齐 put block total 与 commit db 的时间窗口，确认是否重叠",
+        "判定阈值：commit_db_p50 < 40ms"
+      ],
+      "status": "MISSING_EVIDENCE",
+      "missing": [
+        "core.commit_db_p50_ms",
+        "core.commit_total_p50_ms"
+      ],
+      "metrics": {}
+    }
+  ],
+  "facts": [
+    {
+      "rule_id": "EX-003",
+      "classification": "CONFIRMED_FACT",
+      "severity": "high",
+      "priority": 2,
+      "category": "execution_bottleneck",
+      "title": "Fresh VM 实例创建/初始化成本与单次调用耗时处于同一量级",
+      "bottleneck_type": "交易执行瓶颈（阶段开销，不是交易总耗时占比）",
+      "evidence_class": "MEASURED_INSTRUMENTED",
+      "fact_scope": "该比值只是两个阶段 P50 的比值（实例创建 / 单次调用），不是单笔交易端到端耗时占比；两侧样本口径可能不同（实例侧含池填充，调用侧含 fresh+reuse），只能作量级对比。证据为 MEASURED_INSTRUMENTED（trace 插桩），只能支持阶段开销观察，不能直接断定无扰动性能瓶颈。",
+      "root_cause_hypotheses": [
+        "实例池未命中或每次交易都走 fresh 实例（需池命中率/复用路径日志确认）",
+        "WASI _start 或 Store/Instance 初始化成本偏高（需拆分 instantiate 与 _start 确认）",
+        "实例创建位于交易关键路径且串行执行（需线程/队列证据确认）"
+      ],
+      "metrics_used": {
+        "vm.instance_to_call_p50_ratio": {
+          "value": 0.5658,
+          "unit": "ratio",
+          "class": "MEASURED_INSTRUMENTED",
+          "evidence": "EV-VM-INSTANCE-TO-CALL-RATIO"
+        },
+        "vm.new_instance_total_p50_ms": {
+          "value": 8.342,
+          "unit": "ms",
+          "class": "MEASURED_INSTRUMENTED",
+          "evidence": "EV-VM-INSTANCE-TOTAL"
+        }
+      },
+      "evidence_source": "VM harness: new_instance_total(T0->T3) 与 call_method(T6->T7) 的 P50 之比；两者均含 trace 插桩成本",
+      "probable_causes": [
+        "实例创建/初始化路径与调用路径处于同一量级，值得优先核查"
+      ],
+      "recommendations": [
+        "优先降低 fresh 实例的创建与初始化成本：复用已编译模块/预热 Store、精简 _start 初始化工作，并用同输入 A/B 复测",
+        "确认实例创建是否位于交易关键路径并串行执行；若是，评估并发创建或启动期预热",
+        "（备选对照方案，不是默认建议）实例复用：仅先在只读方法上验证状态隔离、gas 与返回值一致后，才可作为对照实验比较 fresh/reuse"
+      ],
+      "verification_steps": [
+        "保持 correctness.ok=true，对比优化 fresh 创建/初始化前后 new_instance_total_p50、wasi_start_p50",
+        "分离 instantiate 与 _start 两个阶段，确认成本落点（本 harness 已有分阶段数据）",
+        "判定阈值：instance_to_call_p50_ratio < 0.3 且 correctness.ok 保持 true；注意该阈值只针对阶段比值",
+        "实例复用只作为对照实验：必须同时验证状态隔离、gas 与返回值一致，不得默认启用"
+      ],
+      "id": "FACT-01"
+    }
+  ],
+  "risks": [
+    {
+      "fact": "FACT-01",
+      "risk": "合约算法改写可能改变计算结果或状态布局",
+      "mitigation": "优化前后必须保持 correctness.ok=true、gas/结果一致，并用同一输入回归"
+    },
+    {
+      "fact": "FACT-01",
+      "risk": "把两个阶段的 P50 比值误读为交易总耗时占比，会高估实例创建优化的收益",
+      "mitigation": "报告中明确标注比值口径；收益以端到端与多阶段复测为准，不以单一比值定容"
+    },
+    {
+      "fact": "FACT-01",
+      "risk": "实例池复用可能引入状态串扰",
+      "mitigation": "复用不作为默认方案；仅在证明状态隔离与结果一致后作为对照实验"
+    }
+  ],
+  "missing_evidence": [
+    {
+      "rule_id": "TP-001",
+      "title": "交易池取交易耗时占交易池总耗时主导",
+      "missing": [
+        "txpool.fetch_p50_ms",
+        "txpool.total_p50_ms",
+        "txpool.fetch_share"
+      ],
+      "on_missing": "缺少 FetchTxs/FetchTxBatches 行 → MISSING_EVIDENCE；不得用 TPS 或区块高度自行反推",
+      "how_to_collect": "采集 system.log（INFO 级 txpool/core/consensus/storage）"
+    },
+    {
+      "rule_id": "TP-002",
+      "title": "交易池单块取交易绝对耗时过高",
+      "missing": [
+        "txpool.total_p50_ms"
+      ],
+      "on_missing": "缺少 txpool total 字段 → MISSING_EVIDENCE",
+      "how_to_collect": "采集 system.log（INFO 级 txpool/core/consensus/storage）"
+    },
+    {
+      "rule_id": "TP-003",
+      "title": "交易池清理（prune）耗时异常",
+      "missing": [
+        "txpool.prune_p50_ms",
+        "txpool.total_p50_ms"
+      ],
+      "on_missing": "缺 prune 字段 → MISSING_EVIDENCE",
+      "how_to_collect": "采集 system.log（INFO 级 txpool/core/consensus/storage）"
+    },
+    {
+      "rule_id": "EX-005",
+      "title": "区块构造阶段 VM 执行占比过高",
+      "missing": [
+        "core.proposer_vm_p50_ms",
+        "core.proposer_total_p50_ms"
+      ],
+      "on_missing": "缺 proposer success 行 → MISSING_EVIDENCE",
+      "how_to_collect": "运行 analyze.py --mode runtime --method bigNumCal"
+    },
+    {
+      "rule_id": "CS-001",
+      "title": "Proposal 阶段耗时过长",
+      "missing": [
+        "consensus.proposal_p50_ms"
+      ],
+      "on_missing": "缺 consensus cost 行 → MISSING_EVIDENCE；注意不能用旧脚本的整数截断解析",
+      "how_to_collect": "采集 system.log（INFO 级 txpool/core/consensus/storage）"
+    },
+    {
+      "rule_id": "CS-002",
+      "title": "Prevote/Precommit 投票阶段耗时过长",
+      "missing": [
+        "consensus.prevote_p50_ms",
+        "consensus.precommit_p50_ms"
+      ],
+      "on_missing": "缺 consensus cost 行 → MISSING_EVIDENCE",
+      "how_to_collect": "采集 system.log（INFO 级 txpool/core/consensus/storage）"
+    },
+    {
+      "rule_id": "CS-003",
+      "title": "共识 WAL 落盘耗时过高",
+      "missing": [
+        "consensus.wal_save_p50_ms"
+      ],
+      "on_missing": "缺 consensus save wal 行 → MISSING_EVIDENCE",
+      "how_to_collect": "采集 system.log（INFO 级 txpool/core/consensus/storage）"
+    },
+    {
+      "rule_id": "CS-004",
+      "title": "出块间隔过长",
+      "missing": [
+        "core.commit_interval_p50_ms"
+      ],
+      "on_missing": "缺 commit block 行 → MISSING_EVIDENCE",
+      "how_to_collect": "采集 system.log（INFO 级 txpool/core/consensus/storage）"
+    },
+    {
+      "rule_id": "NW-001",
+      "title": "多节点提交时间偏差过大（跨节点时钟口径）",
+      "missing": [
+        "network.commit_skew_p50_ms",
+        "network.nodes_observed"
+      ],
+      "on_missing": "只有单节点日志 → MISSING_EVIDENCE（单节点无法计算跨节点偏差）",
+      "how_to_collect": "采集 system.log（INFO 级 txpool/core/consensus/storage）"
+    },
+    {
+      "rule_id": "NW-002",
+      "title": "出块间隔抖动过大",
+      "missing": [
+        "network.block_interval_cv",
+        "core.commit_interval_p50_ms"
+      ],
+      "on_missing": "缺 commit interval 序列 → MISSING_EVIDENCE",
+      "how_to_collect": "采集 system.log（INFO 级 txpool/core/consensus/storage）"
+    },
+    {
+      "rule_id": "NW-003",
+      "title": "提交时间偏差长尾过大",
+      "missing": [
+        "network.commit_skew_p95_ms",
+        "network.nodes_observed"
+      ],
+      "on_missing": "只有单节点日志 → MISSING_EVIDENCE",
+      "how_to_collect": "采集 system.log（INFO 级 txpool/core/consensus/storage）"
+    },
+    {
+      "rule_id": "ST-001",
+      "title": "区块落盘（put block）耗时过高",
+      "missing": [
+        "storage.put_block_total_p50_ms"
+      ],
+      "on_missing": "缺 put block 行 → MISSING_EVIDENCE",
+      "how_to_collect": "采集 system.log（INFO 级 txpool/core/consensus/storage）"
+    },
+    {
+      "rule_id": "ST-002",
+      "title": "落盘时间里 KVDB 写入占主导",
+      "missing": [
+        "storage.put_block_writekvdb_p50_ms",
+        "storage.put_block_total_p50_ms",
+        "storage.put_block_writekvdb_share"
+      ],
+      "on_missing": "缺 writeKvDB/writeBatchChan 字段 → MISSING_EVIDENCE",
+      "how_to_collect": "采集 system.log（INFO 级 txpool/core/consensus/storage）"
+    },
+    {
+      "rule_id": "ST-003",
+      "title": "区块提交的数据库阶段耗时过高",
+      "missing": [
+        "core.commit_db_p50_ms",
+        "core.commit_total_p50_ms"
+      ],
+      "on_missing": "缺 commit block 行 → MISSING_EVIDENCE",
+      "how_to_collect": "采集 system.log（INFO 级 txpool/core/consensus/storage）"
+    }
+  ],
+  "warnings": [],
+  "limitations": [
+    "静态指令数不得换算为动态 CPU 耗时。",
+    "VM 阶段耗时均为 TRACE_INSTRUMENTED_NOT_BASELINE。",
+    "跨节点时间戳比较需要已验证的 NTP 时钟同步，否则只能作为假设。",
+    "日志字段为链自身计时，单位按 Go Duration 或 ms 解析，未做二次时间戳推算。"
+  ],
+  "reproduce_commands": [
+    "python skills/chainmaker-performance-doctor/scripts/diagnose.py --analysis reports/phase3/demo_a/analysis.json --output reports/phase3/demo_a"
+  ],
+  "config": {}
+}
